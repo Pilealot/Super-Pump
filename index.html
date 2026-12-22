@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PIU Jakarta Open 2027</title>
+<meta name="claude:search" content="Situs turnamen komunitas Pump It Up di Jakarta untuk pemain: info pendaftaran, divisi, jadwal dua hari, antrean kualifikasi per mesin, bracket double elimination, urutan tampil Freestyle, dan hadiah. Pemain bisa mencari namanya untuk melihat mesin, nomor urut, dan perkiraan jam main. Ada mode admin untuk menguji jumlah peserta, kategori, dan jenis eliminasi. Tampilan cerah merah, kuning, dan biru seperti pad lima panel arcade dance.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffaf0,#121318);--ink:light-dark(#1b1b22,#f3f1ec);--mut:light-dark(#5d5a55,#b3afa8);--card:light-dark(#fff,#1d1f27);--line:light-dark(#e8e1d4,#2e313b);--red:#e0263b;--yel:#ffc400;--blue:light-dark(#1559d6,#4d8dff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0 0 .4em}h2{font-size:clamp(28px,4vw,40px);font-weight:800}
+section{padding:48px 16px}.w{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px}
+table{border-collapse:collapse;width:100%;background:var(--card)}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:600;color:var(--mut);font-size:14px}
+button,input{font:inherit}button{min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;font-weight:600}button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.mut{color:var(--mut)}.note{font-size:14px;color:var(--mut)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--bg)}
+nav .w{display:flex;gap:4px;align-items:center;padding:0 8px}
+nav a{color:inherit;text-decoration:none;padding:14px 10px;white-space:nowrap;font-weight:600;font-size:15px}
+nav .w{position:relative}nav .nl{display:flex;gap:4px;overflow-x:auto;flex:1}nav .nl a[href="#masuk"]{margin-left:auto;color:var(--yel)}
+#navBtn{display:none;margin-left:auto;border-color:var(--bg);color:var(--bg);min-height:40px}
+#lang{display:flex;gap:4px;margin-left:8px}#lang button{min-height:36px;padding:0 10px;border-color:var(--bg);color:var(--bg);font-size:14px}#lang button[aria-pressed=true]{background:var(--yel);border-color:var(--yel);color:#1b1b22}
+@media(max-width:760px){#navBtn{display:block}nav .nl{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--ink);padding:8px 16px 16px;box-shadow:0 8px 24px rgba(0,0,0,.3);z-index:6}nav.open .nl{display:flex}nav .nl a{padding:12px 4px;border-bottom:1px solid rgba(255,255,255,.12)}nav .nl a[href="#masuk"]{margin-left:0}}
+#modeBadge{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:20;padding:10px 18px;border-radius:999px;font-weight:800;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.35);pointer-events:none;white-space:nowrap}
+#draftBar{background:var(--yel);color:#1b1b22;font-weight:700;text-align:center;padding:10px 16px;font-size:15px}
+#aBody.isreal #aPlayers,#aBody.isreal .plist{display:none!important}.regst{display:inline-flex;gap:6px;flex-wrap:wrap}
+.live-btn{display:inline-block;margin-top:14px;padding:10px 18px;border-radius:999px;background:#e0182d;color:#fff;font-weight:800;text-decoration:none}.live-btn::before{content:"● ";}
+body:not(.online) #lb,body:not(.online) .onl,body.online #live,body.online #cari,body.online #jadwal,body.online #antrean,body.online #bracket,body.online #freestyle,body.online nav a[href="#live"],body.online nav a[href="#cari"],body.online nav a[href="#jadwal"],body.online nav a[href="#antrean"],body.online nav a[href="#bracket"],body.online nav a[href="#freestyle"]{display:none!important}
+.orow{border-top:1px solid #3a3a46}.oname{width:100%;text-align:left;display:flex;justify-content:space-between;gap:12px;background:none;border:0;color:#fff;padding:12px 4px;font-size:16px;cursor:pointer}.oname span{color:#cfcac2;font-size:14px}.orow.open .oname{color:var(--yel)}.oedit{display:flex;flex-wrap:wrap;gap:10px;align-items:end;padding:0 4px 14px}.oedit label{width:140px}
+.sptier{display:inline-block;background:var(--yel);color:#1b1b22;font-weight:800;border-radius:6px;padding:2px 8px;margin:4px 0 8px}
+#aGlobal label.off{opacity:.4;filter:blur(1px);pointer-events:none}
+.pzrow{display:flex;flex-wrap:wrap;gap:10px;align-items:end;padding:10px 0;border-top:1px solid #3a3a46}.pzrow b{flex-basis:100%;color:#fff}.pzrow label{width:150px}
+#aBody.locked #aIntro,#aBody.locked #aModeNote,#aBody.locked #aReportH,#aBody.locked #aReport,#aBody.locked #aSettings,#aBody.locked #aPreset,#aBody.locked #aAdd,#aBody.locked #aSave,#aBody.locked #aClear{display:none}
+#modeBadge.sim{background:var(--yel);color:#1b1b22;border:3px dashed #1b1b22}#modeBadge.real{background:#1f7a35;color:#fff}
+nav b{margin-right:8px;white-space:nowrap;color:var(--yel)}
+</style>
+<nav><div class="w"><b id="navTitle">PIU Jakarta Open 2027</b><button id="navBtn" aria-expanded="false" aria-controls="navList" data-en="Menu ▾">Menu ▾</button><div class="nl" id="navList"><a href="#lb" class="onl" data-en="Standings">Klasemen</a><a href="#live" data-en="Live">Live</a><a href="#cari" data-en="Find name">Cari nama</a><a href="#negara" data-en="Countries">Negara</a><a href="#peserta" data-en="Players">Peserta</a><a href="#jadwal" data-en="Schedule">Jadwal</a><a href="#antrean" data-en="Queue">Antrean</a><a href="#bracket" data-en="Bracket">Bracket</a><a href="#freestyle" data-en="Freestyle">Freestyle</a><a href="#info" data-en="Info &amp; sign-up">Info &amp; daftar</a><a href="#hadiah" data-en="Prizes">Hadiah</a><a href="#sponsor" data-en="Sponsors" hidden>Sponsor</a><a href="#aturan" data-en="Rules">Aturan</a><a href="#masuk" id="navLogin">Login</a></div><div id="lang" role="group" aria-label="Bahasa / Language"><button data-lang="id" aria-pressed="true">ID</button><button data-lang="en" aria-pressed="false">EN</button></div></div></nav>
+<div id="modeBadge" hidden></div>
+<div id="draftBar" hidden></div>
+
+<style>
+.hero{background:var(--red);color:#fff;padding:40px 16px 48px}
+.hero .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:32px;align-items:center}
+.hero h1{font-size:clamp(38px,6vw,64px);font-weight:800;margin-bottom:12px}
+.hero p{font-size:18px;max-width:34em;margin:0 0 16px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.facts li{background:rgba(0,0,0,.22);padding:8px 12px;border-radius:10px;font-weight:600}
+.pad{width:100%;max-width:420px;justify-self:center}
+@media(max-width:760px){.hero .w{grid-template-columns:minmax(0,1fr)}.pad{max-width:260px}}
+</style>
+<header class="hero"><div class="w">
+<div>
+<h1 id="heroTitle">PIU Jakarta Open 2027</h1>
+<p data-en="A two-day community Pump It Up tournament in Jakarta, open to players from anywhere. Search your name below to see your machine, your order, and your estimated play time.">Turnamen komunitas Pump It Up dua hari di Jakarta, terbuka untuk pemain dari mana saja. Cari namamu di bawah untuk melihat mesin, nomor urut, dan perkiraan jam main.</p>
+<ul class="facts"><li id="dateFact">6–7 November 2027</li><li data-en="4 Phoenix machines">4 mesin Phoenix</li><li id="catFact">3 divisi Speed + Freestyle</li><li id="prizeFact">Hadiah Rp40.000.000</li></ul>
+<p id="streamWrap" hidden><a id="streamLink" class="live-btn" target="_blank" rel="noopener noreferrer"></a></p>
+</div>
+<svg class="pad" viewBox="0 0 300 300" role="img" aria-label="Pad lima panel Pump It Up">
+<rect x="6" y="6" width="288" height="288" rx="22" fill="#1b1b22"/>
+<g stroke="#1b1b22" stroke-width="6">
+<rect x="18" y="18" width="84" height="84" rx="12" fill="#ff5a6b"/><rect x="198" y="18" width="84" height="84" rx="12" fill="#ff5a6b"/>
+<rect x="108" y="108" width="84" height="84" rx="12" fill="#ffc400"/>
+<rect x="18" y="198" width="84" height="84" rx="12" fill="#4d8dff"/><rect x="198" y="198" width="84" height="84" rx="12" fill="#4d8dff"/>
+</g>
+<g fill="#fff"><path d="M36 36h40l-12 12 26 26-16 16-26-26-12 12z"/><path d="M264 36h-40l12 12-26 26 16 16 26-26 12 12z"/><path d="M36 264h40l-12-12 26-26-16-16-26 26-12-12z"/><path d="M264 264h-40l12-12-26-26 16-16 26 26 12-12z"/><rect x="128" y="128" width="44" height="44" rx="8"/></g>
+</svg>
+</div></header>
+
+<style>
+.live{background:var(--yel);color:#1b1b22}
+.mgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.mc{background:#fff;border-radius:14px;padding:16px;border:2px solid #1b1b22}
+.mc h3{font-size:18px}.mc .now{font-size:18px;font-weight:600;margin:4px 0}.mc .nx{font-size:14px;color:#5d5a55}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 8px;border-radius:6px;background:var(--red);color:#fff}
+.livebar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.live button{border-color:#1b1b22;color:#1b1b22}.simctl{display:flex;flex-wrap:wrap;gap:8px;align-items:end}.simctl label{display:grid;gap:2px;font-size:13px;font-weight:600}.simctl select,.simctl input{min-height:44px;padding:0 10px;border-radius:10px;border:2px solid #1b1b22;background:#fff;color:#1b1b22;font-size:16px}
+.mt .p small{display:block;font-weight:400}.song{font-weight:600;color:var(--red);margin:2px 0}.song span{font-weight:400;color:#5d5a55}.mc .song{color:#b0142a}tr.ok td{background:light-dark(#eaf6ec,#17301d)}.live button[aria-pressed=true]{background:#1b1b22;color:var(--yel)}
+@media(max-width:900px){.mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.mgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="live" id="live"><div class="w">
+<div class="livebar"><div><h2 data-en="Happening now">Sedang berlangsung</h2><p id="clock" style="margin:0;font-weight:600"></p></div>
+<div id="simCtl" class="simctl" hidden>
+<label><span data-en="Day">Hari</span><select id="simDay"></select></label>
+<label><span data-en="Time">Jam</span><input id="simTime" type="time" value="12:30"></label>
+<button id="simSet" data-en="Set clock">Set clock</button>
+<button id="simPlay">▶ Play</button>
+<label><span data-en="Speed">Kecepatan</span><select id="simSpeed"><option value="1" data-en="1 min/sec">1 menit/detik</option><option value="5" selected data-en="5 min/sec">5 menit/detik</option><option value="15" data-en="15 min/sec">15 menit/detik</option><option value="60" data-en="1 hour/sec">1 jam/detik</option></select></label>
+<button id="simReal" hidden data-en="Back to the real clock">Kembali ke jam asli</button>
+</div></div>
+<div class="mgrid" id="machines"></div>
+<p class="note" style="color:#5d5a55" data-en="This page uses your device clock and the official schedule. Times can shift by a few minutes, so listen for the MC at the venue.">Halaman ini membaca jam di perangkatmu dan jadwal panitia. Jam main bisa bergeser beberapa menit; dengarkan panggilan MC di venue.</p>
+</div></section>
+
+<style>
+.find{display:flex;gap:8px;flex-wrap:wrap}.find input{flex:1 1 240px;min-height:48px;padding:0 14px;border-radius:10px;border:2px solid var(--ink);background:var(--card);color:var(--ink);font-size:16px}
+.hits{display:grid;gap:10px;margin-top:16px}.hit{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--blue);border-radius:10px;padding:12px 14px}
+.hit b{font-size:17px}
+</style>
+<section id="lb"><div class="w">
+<h2 data-en="Standings">Klasemen</h2>
+<p id="lbNote" class="mut"></p>
+<div class="tabs" id="lbTabs"></div>
+<div class="scroll"><table class="stack" id="lbTable"></table></div>
+</div></section>
+<section id="cari"><div class="w">
+<h2 data-en="When do I play?">Kapan aku main?</h2>
+<p class="mut" data-en="Type your name or tag to see all your slots: qualifier, bracket matches, and Freestyle performances.">Ketik nama atau tag-mu. Hasilnya menunjukkan semua jadwalmu: kualifikasi, pertandingan bracket, dan penampilan Freestyle.</p>
+<div class="find"><input id="q" type="search" placeholder="Contoh: Kaito" data-en-ph="Example: Kaito" aria-label="Cari nama pemain" data-en-aria="Search player name" autocomplete="off"></div>
+<div class="hits" id="hits"></div>
+</div></section>
+
+<style>
+[hidden]{display:none!important}
+#peserta tr.playing td{animation:flash 1s steps(2,start) infinite;background:var(--red);color:#fff}#peserta tr.playing .flag{filter:none}
+.playtag{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:6px;background:#fff;color:var(--red);font-size:12px;font-weight:800}
+@keyframes flash{50%{background:#9e1426}}
+#sched tr.now td{background:var(--yel);color:#1b1b22;font-weight:600}#sched tr.past td{color:var(--mut)}
+.nowtag{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:6px;background:#1b1b22;color:var(--yel);font-size:12px;font-weight:800}
+</style>
+<style>
+@font-face{font-family:Flags;src:url('flags.woff2') format('woff2');unicode-range:U+1F1E6-1F1FF,U+1F3F4,U+E0062-E007F}
+.flag{font-family:Flags,'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;font-size:1.25em;line-height:1;cursor:help;vertical-align:-2px}
+.map svg{width:100%;height:auto;display:block}.map path{fill:light-dark(#e4ddd0,#2e313b);stroke:var(--bg);stroke-width:.5}.map path.on{fill:var(--red)}.map path:hover{fill:var(--blue)}
+.cclist{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.ccx{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:15px}
+</style>
+<section id="negara"><div class="w">
+<h2 id="mapTitle" data-en="Participating countries">Negara peserta</h2>
+<p class="mut" data-en="Countries in red have players or teams taking part. Hover over a country or flag to see its name.">Negara berwarna merah punya pemain atau tim yang ikut. Arahkan kursor ke negara atau bendera untuk melihat namanya.</p>
+<div class="map" id="map"></div>
+<div class="cclist" id="ccList"></div>
+</div></section>
+
+<section id="peserta"><div class="w">
+<h2 data-en="Player list">Daftar peserta</h2>
+<p class="mut"><span id="pCount"></span> <span id="pNote"></span></p>
+<div class="tabs" id="pTabs"></div>
+<div class="find" style="margin-bottom:16px"><input id="pq" type="search" placeholder="Cari nama atau negara" data-en-ph="Search name or country" aria-label="Cari peserta berdasarkan nama atau negara" data-en-aria="Search players by name or country" autocomplete="off"></div>
+<div class="scroll"><table class="stack" id="pTable"></table></div>
+</div></section>
+
+<style>.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}</style>
+<section id="jadwal" style="background:var(--card)"><div class="w">
+<h2 data-en="Two-day schedule">Jadwal dua hari</h2>
+<p class="mut" data-en="All times are WIB (UTC+7). The schedule can shift by a few minutes on the day.">Semua jam dalam WIB (UTC+7). Jadwal bisa bergeser beberapa menit di hari H.</p>
+<div class="two" id="sched"></div>
+</div></section>
+
+<style>.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 16px}
+.st{font-size:13px;font-weight:600;padding:2px 8px;border-radius:6px;white-space:nowrap}.st.done{background:var(--line);color:var(--mut)}.st.on{background:var(--red);color:#fff}.st.wait{border:1px solid var(--line)}</style>
+<section id="antrean"><div class="w">
+<h2 data-en="Qualifier queue">Antrean kualifikasi</h2>
+<p class="mut" id="qInfo" data-en="Qualifiers run in registration order. Each player plays the 2 set songs, about 7 minutes per player.">Urutan kualifikasi mengikuti urutan pendaftaran. Tiap pemain memainkan 2 lagu wajib, sekitar 7 menit per pemain.</p>
+<div class="tabs" id="qTabs"></div>
+<div id="queue"></div>
+</div></section>
+
+<style>
+.br{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);gap:16px;overflow-x:auto;padding-bottom:8px}
+.rd h3{font-size:15px;color:var(--mut);font-weight:600}
+.mt{background:var(--card);border:1px solid var(--line);border-radius:10px;margin-bottom:10px;font-size:15px}
+.mt .h{display:flex;justify-content:space-between;gap:8px;padding:6px 10px;font-size:13px;color:var(--mut);border-bottom:1px solid var(--line)}
+.mt .p{display:flex;justify-content:space-between;gap:8px;padding:6px 10px}.mt .p.win{font-weight:700;background:light-dark(#fff3c4,#3a3212)}.mt .ph{color:var(--mut);font-style:italic}
+.side{margin:24px 0 8px;font-size:20px}
+</style>
+<section id="bracket" style="background:var(--card)"><div class="w">
+<h2>Bracket</h2>
+<p class="mut" id="bDesc"></p>
+<div class="tabs" id="bTabs"></div>
+<div id="bracketBox"></div>
+</div></section>
+
+<section id="freestyle"><div class="w">
+<h2>Freestyle</h2>
+<div class="tabs" id="fTabs"></div>
+<p class="mut" data-en="No elimination. Each team (1–2 people) performs twice and both scores are combined. Each judge scores up to 100: Dance and skill 35, Performance 20, Apparel and makeup 20, Machine rating 15, and Judge evaluation 10. A session score is the average of the judges, so the maximum total is 200. Performance 2 runs from the lowest to the highest session 1 score.">Tanpa eliminasi. Tiap tim (1–2 orang) tampil 2 kali dan skor kedua penampilan digabung. Tiap juri memberi nilai maksimal 100: Dance and skill 35, Performance 20, Apparel dan makeup 20, Machine rating 15, dan Judge evaluation 10. Skor satu sesi adalah rata-rata nilai juri, jadi total maksimal 200. Penampilan 2 diurutkan dari skor penampilan 1 terendah ke tertinggi.</p>
+<div class="scroll"><table class="stack" id="fsTable"></table></div>
+</div></section>
+
+<style>.steps{list-style:none;padding:0;margin:16px 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.steps li{border-top:6px solid var(--blue);background:var(--card);padding:12px;border-radius:0 0 10px 10px}.steps b{display:block}@media(max-width:800px){.steps{grid-template-columns:minmax(0,1fr)}}
+.fee{display:flex;flex-wrap:wrap;gap:24px;align-items:baseline;margin:16px 0}.fee strong{font-size:44px;color:var(--red);line-height:1}</style>
+<section id="info" style="background:var(--card)"><div class="w">
+<h2 data-en="Info and registration">Info dan pendaftaran</h2>
+<ol class="steps">
+<li data-en="&lt;b&gt;By May 2027&lt;/b&gt;Official announcement, ruleset, registration opens"><b>Paling lambat Mei 2027</b>Pengumuman resmi, ruleset, pendaftaran dibuka</li>
+<li data-en="&lt;b&gt;August 2027&lt;/b&gt;Song pool for each division announced"><b>Agustus 2027</b>Pool lagu tiap divisi diumumkan</li>
+<li data-en="&lt;b&gt;7 October 2027&lt;/b&gt;Registration closes"><b>7 Oktober 2027</b>Pendaftaran ditutup</li>
+<li data-en="&lt;b&gt;23 October 2027&lt;/b&gt;2 qualifier songs announced"><b>23 Oktober 2027</b>2 lagu wajib kualifikasi diumumkan</li>
+<li data-en="&lt;b&gt;6–7 November 2027&lt;/b&gt;Event day in Jakarta, venue to be announced"><b>6–7 November 2027</b>Hari H di Jakarta, venue diumumkan</li>
+</ol>
+<div class="fee"><strong id="feeMain">Rp250.000</strong><span id="feeText">per pendaftaran untuk semua kategori: per pemain di Speed, per tim di Freestyle (1 atau 2 orang, harga sama). Sudah termasuk snack dan air minum 2 hari untuk tiap orang. Early bird sampai Juli 2027 hanya Rp200.000, dan ada potongan Rp50.000 kalau ikut Speed sekaligus Freestyle.</span></div>
+<div class="scroll"><table class="stack" id="catTable"></table></div>
+<p class="note" data-en="Players may enter only one Speed division, but can also enter Freestyle. Registration opens on this site; log in as a player to sign up.">Pemain hanya boleh ikut satu divisi Speed, tapi boleh merangkap Freestyle. Link pendaftaran start.gg dibagikan saat pendaftaran dibuka.</p>
+</div></section>
+
+<style>.prz{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.pz{background:var(--card);border-radius:14px;padding:16px;border:1px solid var(--line)}.pz h3{font-size:18px}.pz .big{font-size:28px;font-weight:800;color:var(--red)}.pz ol{margin:8px 0 0;padding-left:20px}@media(max-width:900px){.prz{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.prz{grid-template-columns:minmax(0,1fr)}}</style>
+<section id="hadiah"><div class="w">
+<h2 id="prizeTotal">Total hadiah Rp40.000.000</h2>
+<div class="prz" id="prizes"></div>
+</div></section>
+
+<section id="sponsor" hidden><div class="w">
+<h2 data-en="Sponsors">Sponsor</h2>
+<div class="prizes" id="spList"></div>
+</div></section>
+<section id="aturan" style="background:var(--card)"><div class="w">
+<h2 data-en="Match rules">Aturan pertandingan</h2>
+<div class="two">
+<div><h3>Speed</h3><ul>
+<li data-en="Qualifier: the 2 set songs are played once, and the total score decides the top 16. Ties are broken by Perfect count.">Kualifikasi: 2 lagu wajib dimainkan sekali, total skor menentukan 16 besar. Seri dipecah dengan jumlah Perfect.</li>
+<li data-en="Bo1: 3 songs are drawn, each player bans 1 (higher seed first), and the remaining song is played.">Bo1: panitia mengundi 3 lagu, tiap pemain mencoret 1 (seed lebih tinggi duluan), sisanya dimainkan.</li>
+<li data-en="Bo3 finals: 5 songs are drawn, each player bans 1, and the rest are played from the lowest level. First to 2 songs wins.">Bo3 Grand Final: undi 5 lagu, tiap pemain mencoret 1, mainkan dari level terendah. Menang 2 lagu jadi juara.</li>
+<li data-en="Tied score: most Perfects wins. Still tied: replay the song.">Skor seri: jumlah Perfect terbanyak menang. Masih seri, lagu diulang.</li>
+</ul></div>
+<div><h3 data-en="General">Umum</h3><ul>
+<li data-en="Official Pump It Up Phoenix software, with the same version and judgment settings on all four machines.">Software Pump It Up Phoenix resmi, versi dan setting judgment sama di keempat mesin.</li>
+<li data-en="Any speed mod is allowed. Modifiers that change the chart (mirror, random) are not.">Speed mod bebas. Modifier yang mengubah chart (mirror, random) dilarang.</li>
+<li data-en="2 minutes to get ready before each song. Powder only off the pad.">2 menit persiapan sebelum lagu. Bedak hanya di luar pad.</li>
+<li data-en="A player who does not show up within 10 minutes of being called forfeits.">Tidak hadir 10 menit setelah dipanggil dinyatakan kalah WO.</li>
+<li data-en="Machine fault mid-song: the song is replayed after the fix. Protests go to the head judge before the next match.">Gangguan mesin di tengah lagu: lagu diulang setelah diperbaiki. Protes ke head judge sebelum pertandingan berikutnya.</li>
+</ul></div>
+</div>
+</div></section>
+
+<style>
+#admin{background:#1b1b22;color:#f3f1ec}#admin .w>p{color:#cfcac2}
+#admin label{display:grid;gap:4px;font-size:14px;color:#cfcac2}
+#admin .full{grid-column:1/-1}
+.choose{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}.choose p{grid-column:1/-1;margin:0}
+.choose button{display:grid;gap:6px;text-align:left;padding:18px;min-height:120px;border-color:#f3f1ec;color:#f3f1ec}.choose b{font-size:20px}.choose span{font-weight:400;color:#cfcac2}
+@media(max-width:600px){.choose{grid-template-columns:minmax(0,1fr)}}#admin textarea{min-height:72px;padding:8px 10px;border-radius:8px;border:1px solid #555;background:#26282f;color:#f3f1ec;font:15px/1.4 Rubik,system-ui,sans-serif}
+#admin input,#admin select{min-height:44px;padding:0 10px;border-radius:8px;border:1px solid #555;background:#26282f;color:#f3f1ec;font-size:16px}
+#admin button{border-color:#f3f1ec;color:#f3f1ec}#admin button.pri{background:var(--yel);border-color:var(--yel);color:#1b1b22}
+.ag{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:12px 0 20px}
+.crow{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,2.4fr) repeat(2,minmax(0,1fr)) minmax(0,2fr) auto;gap:8px;align-items:end;padding:12px 0;border-top:1px solid #3a3c45}
+@media(max-width:900px){.crow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.abar{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.warn{background:#3a1d20;border-left:5px solid var(--red);padding:10px 14px;border-radius:8px;margin:6px 0}.ok{background:#1d3a24;border-left:5px solid #3fb950;padding:10px 14px;border-radius:8px;margin:6px 0}
+#admin table{background:#26282f}#admin th,#admin td{border-color:#3a3c45;color:#f3f1ec}
+</style>
+<section id="admin" hidden><div class="w">
+<h2>Admin</h2>
+<div id="aChoose" class="choose"><p>Pilih mode untuk sesi ini.</p>
+<button data-mode="sim"><b>Mode simulasi</b><span>Nama contoh dan tombol contoh hari H. Hanya terlihat olehmu, tidak tampil ke publik.</span></button>
+<button data-mode="real"><b>Mode real</b><span>Data pendaftar asli dan nilai juri. Ini yang dilihat publik.</span></button></div>
+<div id="aBody">
+<p id="aIntro">Ubah jumlah peserta, kategori, dan jenis eliminasi untuk menguji jadwal dan bracket. Pengaturan tersimpan di browser ini.</p>
+<div class="abar"><button id="aPreset">Pakai preset default</button><button id="aAdd">Tambah kategori</button><button id="aSave" class="pri">Simpan dan terapkan</button><button id="aClear">Reset pengaturan</button><button id="aSwitch">Ganti mode</button><button id="aLogout">Keluar</button></div>
+<p id="aConn" role="status" style="font-weight:700;margin:0 0 6px"></p>
+<p id="aModeNote"></p>
+<div id="aEvent" class="ag" hidden><p id="aEventMsg" class="full" style="margin:0"></p><button id="aEdit" class="pri"></button><button id="aDelEv" hidden>Hapus event</button><span class="regst"><button id="aRegBtn" aria-expanded="false" aria-controls="aRegOpts"></button><span id="aRegOpts" hidden><button data-reg="open">Buka</button><button data-reg="closed">Tutup</button></span></span></div>
+<div id="aSettings">
+<h3>Judul event dan hadiah</h3>
+<div id="aPrize"><div class="ag"><label class="full">Judul event<input id="aTitle" maxlength="80"></label><label class="full">Link live streaming (YouTube, Twitch, Facebook, dll. Kosongkan kalau belum ada)<input id="aStream" type="url" inputmode="url" placeholder="https://youtube.com/live/..." maxlength="300"></label><label>Total prize pool (Rp)<input id="aPool" inputmode="numeric" class="money"></label><button id="aAuto" class="pri" style="align-self:end">Bagi hadiah otomatis</button></div>
+<p style="color:#cfcac2;margin:4px 0 10px">Bagi otomatis memakai total pool dan jumlah juara tiap kategori, kelipatan Rp50.000, dengan aturan: tiap peringkat Freestyle lebih besar dari peringkat yang sama di Speed, dan Juara 1 Advanced lebih kecil dari Juara 3 Expert. Angka bisa diubah manual sesudahnya.</p>
+<div id="aPrizeCats"></div><p id="aPrizeMsg" role="status" style="color:#cfcac2"></p></div>
+<h3>Biaya pendaftaran</h3>
+<div id="aFeeBox"><div class="ag"><label>Biaya normal (Rp)<input id="aFee" class="money" inputmode="numeric"></label><label>Early bird (Rp, 0 = tidak ada)<input id="aFeeEarly" class="money" inputmode="numeric"></label><label>Early bird sampai<input id="aEarlyUntil" maxlength="40" placeholder="Juli 2027"></label><label id="aComboL">Potongan Speed + Freestyle (Rp)<input id="aFeeCombo" class="money" inputmode="numeric"></label></div>
+<p id="feeSaran" style="color:#cfcac2;margin:4px 0 0"></p>
+<p id="feePenj" style="color:#cfcac2;margin:4px 0 14px"></p></div>
+<h3>Sponsor</h3>
+<div class="ag"><label class="full">Daftar sponsor, satu per baris: "Nama | Tier | Keterangan | Link". Contoh: "Toko Ritme | Gold | Penyedia pad latihan | https://contoh.id". Kosongkan kalau belum ada; bagian Sponsor di website ikut tersembunyi.<textarea id="aSponsors" rows="4"></textarea></label></div>
+<h3>Katalog lagu</h3>
+<div class="ag"><label class="full">Katalog lagu Phoenix 2, satu lagu per baris: "Judul | level chart", contoh "Vook | S17 D19". Dipakai sebagai saran judul lagu di formulir pendaftaran.<textarea id="aCatalog" rows="4" placeholder="Vook | S17 D19"></textarea></label></div>
+<p id="aCatInfo" style="color:#cfcac2;margin-top:-8px"></p>
+<h3>Pengaturan umum</h3>
+<div class="ag" id="aGlobal"></div>
+<div id="aPlayers"><h3>Tambah pemain</h3>
+<div class="ag"><label>Kategori<select id="pCat"></select></label><label>Nama atau tag<input id="pName" placeholder="Contoh: Kaito"></label><label>Negara<select id="pCc"></select></label><button id="pAdd" class="pri" style="align-self:end">Tambah pemain</button><button id="pRandBtn" style="align-self:end">Random pemain</button></div>
+<div id="pRand" class="ag" hidden><label>Berapa peserta yang daftar?<input id="pRandN" type="number" min="1" max="500" value="100"></label><label>Masuk ke<select id="pRandCat"></select></label><button id="pRandGo" class="pri" style="align-self:end">Buat pemain acak</button></div>
+<p id="pRandMsg" role="status" style="color:#cfcac2"></p>
+<p style="color:#cfcac2;margin-top:-8px">Pemain masuk ke daftar kategori di bawah. Tekan "Simpan dan terapkan" untuk melihat hasilnya.</p></div>
+<h3>Kategori</h3>
+<div id="aCats"></div>
+<div id="aJudgeBox"><h3 style="margin-top:24px">Juri Freestyle</h3>
+<div class="ag"><label class="full">Nama juri, satu per baris<textarea id="aJudges" rows="3"></textarea></label><label>Password juri (satu untuk semua juri)<input id="aJudgePw" type="password" autocomplete="new-password" placeholder="Isi untuk mengatur"></label></div>
+<p id="aJudgePwNote" style="color:#cfcac2;margin-top:-8px"></p></div>
+</div>
+<h3>Pendaftar</h3>
+<div class="scroll"><table class="stack" id="aRegs"></table></div>
+<div id="aScoresBox"><h3 style="margin-top:24px">Nilai Freestyle dari juri</h3>
+<div class="scroll"><table class="stack" id="aScores"></table></div></div>
+<div id="aOnline" hidden><h3 style="margin-top:24px">Skor lomba online</h3><p style="color:#cfcac2;margin-top:-6px">Klik nama peserta untuk mengisi atau mengubah skor tiap babak.</p><div class="tabs" id="oTabs"></div><div id="oList"></div></div>
+<h3 id="aReportH" style="margin-top:24px">Hasil tes</h3>
+<div id="aReport"></div>
+</div>
+</div></section>
+
+<style>
+.mode{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}#admin .mode button[aria-pressed=true]{background:var(--yel);color:#1b1b22;border-color:var(--yel)}
+#juri,#daftar{background:var(--card)}
+.jlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin:12px 0 24px}
+.jt{display:grid;text-align:left;gap:2px;padding:10px 12px;min-height:56px;border:2px solid var(--line)}.jt span{font-weight:400;font-size:14px;color:var(--mut)}.jt.sel{border-color:var(--red)}
+fieldset{border:1px solid var(--line);border-radius:12px;margin:0 0 12px;padding:12px 14px}legend{font-weight:600;padding:0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips label{position:relative}.chips input{position:absolute;opacity:0;inset:0}
+.chips span{display:inline-flex;min-width:56px;min-height:44px;align-items:center;justify-content:center;border:2px solid var(--ink);border-radius:10px;font-weight:600}
+.chips input:checked+span{background:var(--ink);color:var(--bg)}.chips input:focus-visible+span{outline:3px solid var(--blue);outline-offset:2px}
+#sE,#daftar input,#daftar select,#jName{min-height:48px;padding:0 12px;border-radius:10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);font-size:16px}#sE{width:120px}
+.sumbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;position:sticky;bottom:0;background:var(--card);padding:12px 0;border-top:1px solid var(--line)}.sumbar b{font-size:22px}
+.pri{background:var(--red);border-color:var(--red);color:#fff}
+.rform{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:760px}.rform label{display:grid;gap:4px;font-weight:600;font-size:15px}.rform .full{grid-column:1/-1}#rMembers fieldset{margin:0 0 12px}@media(max-width:600px){.rform{grid-template-columns:minmax(0,1fr)}}
+.rerr{color:var(--red);font-weight:600}.rok{color:light-dark(#1f7a35,#58c27a);font-weight:600}
+</style>
+<section id="juri" hidden><div class="w">
+<h2 data-en="Freestyle judging">Penilaian Freestyle</h2>
+<div class="abar" style="align-items:end"><label style="display:grid;gap:4px;font-weight:600"><span data-en="Judge name">Nama juri</span><select id="jName"></select></label><button id="jLogout" data-en="Log out">Keluar</button></div>
+<div class="tabs" id="jCat"></div>
+<div class="tabs" id="jSes"></div>
+<p class="mut" data-en="Pick each entry in performance order, then fill in its score sheet.">Pilih peserta sesuai urutan tampil, lalu isi lembar nilainya.</p>
+<div class="jlist" id="jList"></div>
+<div id="jSheet"></div>
+</div></section>
+
+<section id="daftar" hidden><div class="w">
+<h2 data-en="Register">Daftar lomba</h2>
+<p class="mut" data-en="The fee is Rp250,000 per entry (per Speed player, per Freestyle team), including snacks and water. A Freestyle team has at most 2 people.">Biaya Rp250.000 per pendaftaran (per pemain Speed, per tim Freestyle), sudah termasuk snack dan air minum. Satu tim Freestyle maksimal 2 orang.</p>
+<p id="rClosed" class="rerr" hidden data-en="Registration is closed. Contact the organizers if you have questions.">Pendaftaran sedang ditutup. Hubungi panitia kalau ada pertanyaan.</p>
+<datalist id="songList"></datalist>
+<form id="regForm" class="rform" novalidate>
+<label><span data-en="Category">Kategori</span><select id="rCat"></select></label>
+<label><span data-en="Country">Negara</span><select id="rCc"></select></label>
+<label id="rTagL">Nama atau tag pemain <input id="rTag" autocomplete="nickname" maxlength="40"></label>
+<label id="rFsModeL" hidden><span data-en="Format">Format</span><select id="rFsMode"><option value="1">Solo</option><option value="2">Duo</option></select></label>
+<label id="rCoopL" hidden><span data-en="Number of players">Jumlah pemain</span><select id="rCoopN"><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+<fieldset id="rOld" class="full" hidden><legend data-en="Old School song">Lagu Old School</legend><div class="rform" style="max-width:none">
+<label><span data-en="PIU series">Seri PIU</span><select id="rSeries"></select></label><label><span data-en="Song title">Judul lagu</span><input id="rOldSong" maxlength="80" list="songList"></label></div></fieldset>
+<div id="rMembers" class="full"></div>
+<fieldset id="rSongs" class="full" hidden><legend data-en="Freestyle songs">Lagu Freestyle</legend><div class="rform" style="max-width:none">
+<label><span data-en="Song source, session 1">Sumber lagu sesi 1</span><select id="rSrc1"><option value="UCS">UCS</option><option value="Original mesin" data-en="Machine original">Original mesin</option></select></label><label><span data-en="Song title, session 1 (can be added later)">Judul lagu sesi 1 (boleh menyusul)</span><input id="rSong1" maxlength="80" list="songList"></label>
+<label><span data-en="Song source, session 2">Sumber lagu sesi 2</span><select id="rSrc2"><option value="UCS">UCS</option><option value="Original mesin" data-en="Machine original">Original mesin</option></select></label><label><span data-en="Song title, session 2 (can be added later)">Judul lagu sesi 2 (boleh menyusul)</span><input id="rSong2" maxlength="80" list="songList"></label>
+</div></fieldset>
+<div class="full" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="pri" data-en="Register">Daftar</button><a href="#live" data-en="Back to the website">Kembali ke website</a></div>
+<p id="rMsg" class="full" role="status"></p>
+</form>
+<p class="note" data-en="Full name, date of birth, email and WhatsApp number are visible only to the admin.">Nama lengkap, tanggal lahir, email dan nomor WhatsApp hanya terlihat oleh admin.</p>
+</div></section>
+
+<style>footer{background:var(--ink);color:var(--bg);padding:28px 16px;font-size:14px}</style>
+<footer><div class="w"><span id="footTitle">PIU Jakarta Open 2027</span> · <span data-en="community Pump It Up tournament.">turnamen komunitas Pump It Up.</span> Bendera / flags: Twemoji, CC-BY 4.0. <a href="#masuk" style="color:inherit">Login</a></div></footer>
+
+<style>#login{border:0;border-radius:16px;padding:24px;max-width:360px;width:calc(100% - 32px);background:var(--card);color:var(--ink)}#login::backdrop{background:rgba(0,0,0,.55)}#login form{display:grid;gap:12px}#login select,#login input{min-height:48px;padding:0 12px;border-radius:10px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);font-size:16px}#login .row{display:flex;gap:8px;justify-content:flex-end}#login .pri{background:var(--red);border-color:var(--red);color:#fff}#pwErr{color:var(--red);margin:0;min-height:1.2em;font-size:14px}</style>
+<dialog id="login" aria-labelledby="loginTitle"><form id="loginForm"><h3 id="loginTitle" style="margin:0">Login</h3><label for="role" data-en="Log in as">Masuk sebagai</label><select id="role"><option value="admin">Admin</option><option value="juri" data-en="Freestyle judge">Juri Freestyle</option><option value="peserta" data-en="Player (register)">Peserta (daftar lomba)</option></select><div id="pwWrap" style="display:grid;gap:12px"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password"></div><p id="pwErr" role="alert"></p><div class="row"><button type="button" id="pwCancel" data-en="Cancel">Batal</button><button class="pri" data-en="Log in">Masuk</button></div></form></dialog>
+
+<script>
+{
+// ===== Preset default: pengaturan awal panitia =====
+const DEFAULT = {
+  eventDate: '2027-11-06',      // tanggal hari 1
+  days: 2,                      // lama event (hari)
+  dayStart: '12:00', dayEnd: '21:00',   // hari 2 dan seterusnya: lomba mulai (registrasi 1 jam sebelumnya), selesai paling lambat
+  qualPar: 4,                   // mesin dipakai bersamaan saat kualifikasi (satu kategori)
+  format: 'Offline', rounds: 3, // Offline: alur di venue (jadwal, bracket). Online: skor per babak, tampil sebagai leaderboard
+  fee: 250000, feeEarly: 200000, earlyUntil: 'Juli 2027', feeCombo: 50000, // biaya pendaftaran
+  sponsors: '',                 // satu sponsor per baris: Nama | Tier | Keterangan | Link
+  title: 'PIU Jakarta Open 2027', pool: 40000000, // judul event dan total hadiah (hadiah per kategori ada di cats[].prizes)
+  qualPerM: 2,                  // pemain per mesin saat kualifikasi single (1 kabinet punya 2 pad)
+  matchPar: 4,                  // mesin dipakai bersamaan untuk pertandingan Speed (kecuali final Bo3 di panggung)
+  fsSameDay: 'ya', fsGapH: 1,   // Freestyle sesi 2 di hari yang sama dengan sesi 1? kalau ya, jeda minimal (jam)
+  mallOpen: '10:00', regStart: '11:00', eventStart: '12:00', // mall buka, registrasi hari 1, acara mulai (opening 30 menit)
+  breakAt: '18:00', breakMin: 30, // istirahat tiap hari
+  qualMin: 7, matchMin: 6, stageMin: 8, bo3Min: 16, perfMin: 5,
+  simDay: 1, simTime: '15:20',  // waktu untuk "Lihat contoh hari H"
+  cats: [
+    {name:'Speed Beginner', type:'se3',   count:35, size:16, level:'Single S6–S11, final S12', prizes:[1250000,750000,500000]},
+    {name:'Speed Advanced', type:'de',    count:30, size:16, level:'Single S13–S17, final Double D14–D18', prizes:[4000000,2500000,1500000]},
+    {name:'Speed Expert',   type:'de',    count:20, size:16, level:'Single S18–S23, final S22–S26', prizes:[6000000,4000000,2500000]},
+    {name:'Freestyle',      type:'score', count:15, size:0,  level:'Bebas, maksimal level 26', prizes:[8000000,5500000,3500000]},
+    {name:'Co-op',          type:'se',    count:8,  size:8,  level:'Chart Co-op, tim 2–5 orang', prizes:[]},
+    {name:'Freestyle Old School', type:'score', count:8, size:0, level:'Lagu dari seri lama PIU', prizes:[]},
+    {name:'Speed Old School', type:'se', count:8, size:8, level:'Lagu dari seri lama PIU', prizes:[]}]};
+// Contoh pool lagu per kategori (judul lagu Pump It Up). 2 lagu teratas = lagu wajib kualifikasi. Ganti dengan pool resmi di admin.
+const POOLS = {
+  'Speed Beginner': 'Bee\nLove is a Danger Zone\nWitch Doctor\nCanon-D\nBeethoven Virus\nFinal Audition 2\nMoonlight\nDestination',
+  'Speed Advanced': 'Pump Me Amadeus\nVook\nDignity\nHypnosis\nSorceress Elise\nChimera\nIgnition Starts\nPhantom',
+  'Speed Expert': 'Gargoyle\nBaroque Virus\nNapalm\nPaved Garden\nYog-Sothoth\nImprinting\nVacuum\nPumptris Quattro',
+  'Freestyle': 'Beethoven Virus\nWitch Doctor\nCanon-D\nVook\nMoonlight\nDignity\nFinal Audition 2\nLove is a Danger Zone'};
+const TYPES = {se:'Single elimination', se3:'Single elimination + perebutan juara 3', de:'Double elimination tanpa reset', der:'Double elimination dengan reset', score:'Tanpa eliminasi (skor 2 penampilan)'};
+// shortcut: nama peserta dibuat otomatis; ganti dengan daftar asli dari start.gg setelah pendaftaran ditutup.
+const TAGS = ['Kaito','Ryuu','Mochi','Arrowz','Nyx','Dex','Hana','Juno','Zeta','Vex','Kiko','Rho','Sora','Toby','Lumi','Bayu','Raka','Dimas','Putri','Sari','Mika','Jin','Hyun','Mateo','Luz','Diego','Nico','Ayu','Wira','Tari','Yuna','Rei','Ken','Ivy','Leo','Aki','Bima','Gita','Nara','Oki'];
+const TEAMN = ['Neon Twins','Kaze Duo','Arrow Storm','Moonstep','Pixel Pair','Rhythm Riot','Batik Beat','Saturn Duo','Kopi Step','Monas Move','Lotus Line','Volt Crew','Tempo Tiga','Sakura Spin','Double Trouble'];
+const CC = ['ID','ID','KR','PH','ID','MY','TH','JP','ID','SG','VN','MX'];
+const KEY = 'piu-admin-v2';
+const CODES = 'AF AL DZ AS AD AO AI AQ AG AR AM AW AU AT AZ BS BH BD BB BY BE BZ BJ BM BT BO BA BW BV BR IO BN BG BF BI KH CM CA CV KY CF TD CL CN CX CC CO KM CG CD CK CR CI HR CU CY CZ DK DJ DM DO EC EG SV GQ ER EE ET FK FO FJ FI FR GF PF TF GA GM GE DE GH GI GR GL GD GP GU GT GN GW GY HT HM VA HN HK HU IS IN ID IR IQ IE IL IT JM JP JO KZ KE KI KP KR KW KG LA LV LB LS LR LY LI LT LU MO MG MW MY MV ML MT MH MQ MR MU YT MX FM MD MC MN MS MA MZ MM NA NR NP NL NC NZ NI NE NG NU NF MP MK NO OM PK PW PS PA PG PY PE PH PN PL PT PR QA RE RO RU RW SH KN LC PM VC WS SM ST SA SN SC SL SG SK SI SB SO ZA GS ES LK SD SR SJ SZ SE CH SY TW TJ TZ TH TL TG TK TO TT TN TR TM TC TV UG UA AE GB US UM UY UZ VU VE VN VG VI WF EH YE ZM ZW AX BQ CW GG IM JE ME BL MF RS SX SS XK'.split(' ');
+// ====================================================
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hm = t => { t = Math.floor(t); return String(t/60|0).padStart(2,'0') + ':' + String(t%60).padStart(2,'0'); };
+const tm = s => { const [h,m] = String(s).split(':').map(Number); return (h||0)*60 + (m||0); };
+const rp = n => 'Rp' + n.toLocaleString('id-ID');
+const dots = n => (+n || 0).toLocaleString('id-ID'), undot = v => +String(v || '').replace(/\D/g, '') || 0;
+// Link live streaming: hanya http(s)
+const safeUrl = u => { try { const x = new URL(String(u || '').trim()); return /^https?:$/.test(x.protocol) ? x.href : ''; } catch (e) { return ''; } };
+// Bahasa: Indonesia atau Inggris. T(id, en) memilih teks sesuai bahasa aktif.
+let LANG = 'id'; try { LANG = localStorage.getItem('piu-lang') || ((navigator.language || '').toLowerCase().startsWith('id') ? 'id' : 'en'); } catch (e) {}
+const T = (id, en) => LANG === 'en' ? en : id;
+const LOC = () => LANG === 'en' ? 'en-GB' : 'id-ID';
+const RT = {'Perempat final':'Quarterfinal','Perebutan juara 3':'3rd place match','Grand Final 2 (jika perlu)':'Grand Final 2 (if needed)'};
+const rT = r => LANG === 'en' ? (RT[r] || r.replace(/^(\d+) besar$/, 'Round of $1')) : r;
+const TYPES_EN = {se:'Single elimination', se3:'Single elimination + 3rd place match', de:'Double elimination, no reset', der:'Double elimination with bracket reset', score:'No elimination (2 performances, combined score)'};
+const typeL = k => LANG === 'en' ? TYPES_EN[k] : TYPES[k];
+const rnd = (i,o) => ((i+1)*7919 + (o+3)*104729) % 99991 / 99991;
+const clone = o => JSON.parse(JSON.stringify(o));
+const elim = c => c.type !== 'score';
+const RNs = {};
+const cname = cc => { try { return (RNs[LANG] = RNs[LANG] || new Intl.DisplayNames([LANG], {type:'region'})).of(cc) || cc; } catch (e) { return cc; } };
+const flag = cc => /^[A-Z]{2}$/.test(cc || '') ? `<span class="flag" title="${esc(cname(cc))}" aria-label="${esc(cname(cc))}">${String.fromCodePoint(...[...cc].map(ch => 127397 + ch.charCodeAt(0)))}</span>` : '';
+// Daftar pemain dari admin: satu per baris, "Nama, KODE" (kode negara 2 huruf)
+const parseList = t => String(t || '').split('\n').map(l => l.trim()).filter(Boolean).map(l => { const i = l.lastIndexOf(','); const cc = i > 0 ? l.slice(i+1).trim().toUpperCase() : ''; return /^[A-Z]{2}$/.test(cc) ? {name:l.slice(0,i).trim(), cc} : {name:l, cc:''}; });
+
+// Data disimpan di browser (localStorage). Kalau api.php ada di hosting yang sama, data bersama diambil dan dikirim ke server,
+// jadi pendaftar, nilai juri dan pengaturan admin sama di semua perangkat.
+const STORE = 'piu-store-v1';
+const emptyReal = () => { const x = clone(DEFAULT); x.cats.forEach(c => { c.count = 0; c.list = ''; }); return x; };
+const PW_HASH = '7da0e20c2c7952d9e0e45c04aad015c4c6212149459ecf9523244de32d36e363';
+let ST = {oscores:{sim:{}, real:{}}, regOpen:true, published:false, mode:'real', sim:null, real:null, regs:[], judges:['Juri 1','Juri 2','Juri 3'], judgePw:null, scores:{sim:{}, real:{}}};
+try { const x = JSON.parse(localStorage.getItem(STORE)); if (x) ST = {...ST, ...x}; } catch (e) {}
+if (!ST.sim) { try { const old = JSON.parse(localStorage.getItem(KEY)); if (old && old.cats) ST.sim = old; } catch (e) {} }
+const TIMES = k => ({mallOpen:DEFAULT.mallOpen, regStart:DEFAULT.regStart, eventStart:DEFAULT.eventStart, dayStart:DEFAULT.dayStart, dayEnd:DEFAULT.dayEnd, breakAt:DEFAULT.breakAt, breakMin:DEFAULT.breakMin});
+const fresh = x => { if (!x) return x; if (x.fee == null) x = {...x, fee: DEFAULT.fee, feeEarly: DEFAULT.feeEarly, earlyUntil: DEFAULT.earlyUntil, feeCombo: DEFAULT.feeCombo}; if (!x.format) x = {...x, format: 'Offline', rounds: 3}; if (!x.title) x = {...x, title: DEFAULT.title, pool: DEFAULT.pool}; if (x.cats && x.cats.some(c => !Array.isArray(c.prizes))) x = {...x, cats: x.cats.map(c => Array.isArray(c.prizes) ? c : {...c, prizes: [...((DEFAULT.cats.find(d => d.name === c.name) || {}).prizes || [])]})}; if (!x.eventStart) x = {...x, ...TIMES()}; if (!x.v2) x = {...x, matchPar: DEFAULT.matchPar, v2: 1}; return x; };
+ST.sim = {...clone(DEFAULT), v2: 1, ...(fresh(ST.sim) || {})}; ST.real = {...emptyReal(), v2: 1, ...(fresh(ST.real) || {})};
+ST.scores = {sim:{}, real:{}, ...(ST.scores || {})}; ST.oscores = {sim:{}, real:{}, ...(ST.oscores || {})};
+let ONLINE = false, newJudgePw = '';
+const api = async body => { const r = await fetch('api.php', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body), cache:'no-store'}); const j = await r.json(); if (!r.ok || j.error) throw Object.assign(new Error(j.error || r.status), {code:j.error}); return j; };
+const saveST = async () => {
+  try { localStorage.setItem(STORE, JSON.stringify(ST)); } catch (e) {}
+  if (!auth.admin) return;
+  if (!ONLINE) { ST.pendingPush = true; try { localStorage.setItem(STORE, JSON.stringify(ST)); } catch (e) {} return; }
+  try { await api({a:'admin', pw:auth.pw, real:ST.real, sim:ST.sim, judges:ST.judges, judgePwNew:newJudgePw}); newJudgePw = ''; ST.pendingPush = false; localStorage.removeItem('piu-form-' + VIEW); }
+  catch (e) { ST.pendingPush = true; try { localStorage.setItem(STORE, JSON.stringify(ST)); } catch (x) {} alert(T('Gagal menyimpan ke server. Cek koneksi lalu tekan Simpan lagi.', 'Could not save to the server. Check the connection and press Save again.')); }
+};
+// Ambil data bersama dari server. Mode simulasi milik admin tidak ditimpa saat sedang dipakai.
+const obj = x => x && typeof x === 'object' && !Array.isArray(x) ? x : {};
+const pull = async first => {
+  // Simpanan admin yang belum terkirim (koneksi putus) dikirim dulu sebelum data server diambil
+  if (ST.pendingPush && auth.admin && auth.pw) { await api({a:'admin', pw:auth.pw, real:ST.real, sim:ST.sim, judges:ST.judges, judgePwNew:newJudgePw}); ST.pendingPush = false; newJudgePw = ''; }
+  const d = await api({a:'get', pw:auth.pw || ''}); ONLINE = true;
+  ST.real = {...emptyReal(), v2: 1, ...(fresh(d.real) || {})};
+  if (d.sim && (first || VIEW !== 'sim')) ST.sim = {...clone(DEFAULT), v2: 1, ...fresh(d.sim)};
+  ST.regs = Array.isArray(d.regs) ? d.regs : []; ST.judges = Array.isArray(d.judges) ? d.judges : ST.judges;
+  ST.scores.real = Object.fromEntries(Object.entries(obj(d.scores)).map(([k,v]) => [k, Object.fromEntries(Object.entries(obj(v)).map(([t,x]) => [t, obj(x)]))]));
+  ST.judgePw = d.judgePw ? 'server' : null; ST.oscores.real = obj(d.oscores);
+  if (auth.pw && !d.admin) { auth.admin = null; auth.pw = ''; saveAuth(); }
+  ST.published = !!d.real; ST.regOpen = d.regOpen !== false;
+  if (VIEW === 'real' || first) cfg = viewCfg();
+};
+let inCap = false;
+// Publik selalu melihat mode real. Mode simulasi hanya aktif untuk admin yang login dan memilihnya.
+// Simpan login dan pilihan mode selama 12 jam di perangkat ini, supaya tidak hilang saat tab dimuat ulang atau ditinggal lama
+const KEEP = { getItem: k => { try { const x = JSON.parse(localStorage.getItem('keep-' + k)); return x && x.e > Date.now() ? x.v : null; } catch (e) { return null; } },
+  setItem: (k, v) => { try { localStorage.setItem('keep-' + k, JSON.stringify({v, e: Date.now() + 12 * 3600e3})); } catch (e) {} },
+  removeItem: k => { try { localStorage.removeItem('keep-' + k); } catch (e) {} } };
+let VIEW = 'real'; try { if (JSON.parse(KEEP.getItem('piu-auth') || '{}').admin === PW_HASH && KEEP.getItem('piu-view') === 'sim') VIEW = 'sim'; } catch (e) {}
+const REAL = () => VIEW === 'real' && !inCap;
+// Sebelum event dipublikasikan, mode real kosong: tanpa pemain contoh dan tanpa hadiah.
+const DRAFT = () => VIEW === 'real' && !ST.published;
+const viewCfg = () => DRAFT() ? {...emptyReal(), v2: 1, cats: emptyReal().cats.map(c => ({...c, prizes: []}))} : clone(ST[VIEW]);
+// Formulir admin: event baru dimulai dari kategori bawaan tanpa peserta (hadiah bawaan bisa diubah)
+const formCfg = () => DRAFT() ? {...emptyReal(), v2: 1} : clone(cfg);
+let cfg = viewCfg(), demo = false, S = [], B = [];
+// Nilai Freestyle: scores[mode][sesi][tim][juri] = {d, p, a, m, e, t}
+const SHEET = [['d','Dance and skill',[5,10,15,20,25,30,35]],['p','Performance',[5,10,15,20]],['a','Apparel dan makeup',[20,17,14,11,8,5]],['m','Machine rating',[15,12,9,6,3]]];
+const scoreOf = (ses, team) => { const all = Object.values(((ST.scores[VIEW] || {})[ses] || {})[team] || {}); return all.length ? Math.round(all.reduce((a,x) => a + x.t, 0) / all.length * 10) / 10 : null; };
+const regsFor = c => ST.regs.filter(r => r.cat === c.name).map(r => ({name:r.tag, cc:r.cc, songs:r.songs, nick: r.nicks || r.nick || ''}));
+const poolOf = c => String(c.songs || POOLS[c.name] || '').split('\n').map(x => x.trim()).filter(Boolean);
+
+// ---------- Bracket generator ----------
+function seedOrder(n){ let o = [1]; while (o.length < n) { const m = o.length*2 + 1; o = o.flatMap(s => [s, m-s]); } return o; }
+function gen(type, N){
+  const T = []; let id = 0;
+  const add = (r, a, b, o = {}) => { T.push({id:++id, r, a, b, ...o}); return id; };
+  const so = seedOrder(N), R = Math.log2(N);
+  if (type === 'se' || type === 'se3') {
+    const rn = p => p === 2 ? 'Final (Bo3)' : p === 4 ? 'Semifinal' : p === 8 ? 'Perempat final' : p + ' besar';
+    let p = N, cur = [];
+    for (let i = 0; i < N; i += 2) cur.push(add(rn(p), so[i], so[i+1], {stage:p <= 4, bo3:p === 2}));
+    while (cur.length > 1) {
+      p /= 2;
+      if (p === 2 && type === 'se3') add('Perebutan juara 3', 'L'+cur[0], 'L'+cur[1], {stage:true});
+      const nx = []; for (let i = 0; i < cur.length; i += 2) nx.push(add(rn(p), 'W'+cur[i], 'W'+cur[i+1], {stage:p <= 4, bo3:p === 2}));
+      cur = nx;
+    }
+    return {T, rows:[['Single elimination', [...new Set(T.map(m => m.r))]]]};
+  }
+  // double elimination
+  const ur = [], un = i => i === R-1 ? 'Upper Final' : i === R-2 ? 'Upper Semifinal' : 'Upper R' + (i+1);
+  let cur = []; for (let i = 0; i < N; i += 2) cur.push(add(un(0), so[i], so[i+1], {stage:R === 1}));
+  ur.push(cur);
+  for (let k = 1; k < R; k++) { const nx = []; for (let i = 0; i < cur.length; i += 2) nx.push(add(un(k), 'W'+cur[i], 'W'+cur[i+1], {stage:k === R-1})); ur.push(cur = nx); }
+  const L = 2*(R-1); let li = 0;
+  const ln = () => { const i = li++; return {r: i === L-1 ? 'Lower Final' : i === L-2 ? 'Lower Semifinal' : 'Lower R' + (i+1), stage: i >= L-2}; };
+  let n = ln(); cur = []; for (let i = 0; i < ur[0].length; i += 2) cur.push(add(n.r, 'L'+ur[0][i], 'L'+ur[0][i+1], {stage:n.stage}));
+  for (let k = 1; k < R; k++) {
+    n = ln(); const drop = ur[k].slice().reverse();
+    cur = cur.map((x,j) => add(n.r, 'W'+x, 'L'+drop[j], {stage:n.stage}));
+    if (k < R-1) { n = ln(); const nx = []; for (let j = 0; j < cur.length; j += 2) nx.push(add(n.r, 'W'+cur[j], 'W'+cur[j+1], {stage:n.stage})); cur = nx; }
+  }
+  const gf = add('Grand Final (Bo3)', 'W'+ur[R-1][0], 'W'+cur[0], {stage:true, bo3:true});
+  if (type === 'der') add('Grand Final 2 (jika perlu)', 'W'+gf, 'L'+gf, {stage:true, bo3:true, reset:gf});
+  const rows = T.map(m => m.r), pick = f => [...new Set(rows.filter(f))];
+  return {T, rows:[['Upper bracket', pick(r => r.startsWith('Upper'))], ['Lower bracket', pick(r => r.startsWith('Lower'))], ['Grand Final', pick(r => r.startsWith('Grand'))]]};
+}
+
+// Siapa di slot ini: pemain, placeholder, atau bye
+function who(c, ref){
+  const k = String(ref); if (k in c.memo) return c.memo[k];
+  let v;
+  if (typeof ref === 'number') v = ref > c.count ? {bye:true} : c.seeds ? {...c.seeds[ref-1], seed:ref} : {ph:'Seed ' + ref};
+  else {
+    const id = +ref.slice(1), w = winner(c, id), m = c.M[id];
+    if (!w) v = {ph:(ref[0] === 'W' ? T('Pemenang', 'Winner') : T('Kalah', 'Loser')) + ' M' + id};
+    else v = who(c, ref[0] === 'W' ? m[w] : m[w === 'a' ? 'b' : 'a']);
+  }
+  return c.memo[k] = v;
+}
+function winner(c, id){
+  const m = c.M[id];
+  if (c.res[id]) return c.res[id];
+  const A = who(c, m.a), Bx = who(c, m.b);
+  if (A.bye) return 'b'; if (Bx.bye) return 'a';
+  return null;
+}
+const isBye = (c, id) => { const m = c.M[id]; return who(c, m.a).bye || who(c, m.b).bye; };
+function depth(c, ref){ if (typeof ref === 'number') return 0; const m = c.M[+ref.slice(1)]; return 1 + Math.max(depth(c, m.a), depth(c, m.b)); }
+
+// ---------- Bangun semua data dari cfg ----------
+function now(){
+  if (demo) return simNow;
+  if (!cfg.eventDate) return null;
+  const n = new Date(), [y,mo,da] = cfg.eventDate.split('-').map(Number);
+  const day = Math.round((new Date(n.getFullYear(), n.getMonth(), n.getDate()) - new Date(y, mo-1, da)) / 864e5) + 1;
+  return {day, t:n.getHours()*60 + n.getMinutes()};
+}
+const ended = (s, n) => n && (n.day > s.day || (n.day === s.day && n.t >= s.t + s.dur));
+
+// Satu alur untuk semua penonton: kualifikasi Speed (urut kategori) -> Freestyle sesi 1 ->
+// babak awal bracket (bergantian per babak) -> jeda min. untuk Freestyle -> Freestyle sesi 2 -> fase final Speed.
+function build(){
+  S = []; B = [];
+  const n = now(); let g = 0;
+  cfg.cats.forEach((c, ci) => {
+    c.ci = ci; const R = REAL() && !DRAFT(), list = R ? regsFor(c) : parseList(c.list);
+    c.count = list.length || (R ? 0 : Math.max(0, +c.count || 0));
+    c.players = list.length || R ? list : Array.from({length:c.count}, (_,i) => c.type === 'score'
+      ? {name: TEAMN[i] || 'Tim ' + (i+1), cc:CC[(i+2) % CC.length]}
+      : (k => ({name: TAGS[(k*7) % 40] + (k < 40 ? '' : String((k/40|0) + 1)), cc:CC[(i*5+ci) % CC.length]}))(g++));
+    c.res = {}; c.msc = {}; c.memo = {}; c.seeds = null;
+    if (elim(c)) {
+      c.N = Math.max(2, Math.min(+c.size || 16, 2 ** Math.ceil(Math.log2(Math.max(2, c.count)))));
+      if (c.type.startsWith('de') && c.N < 4) c.N = 4;
+      c.f = gen(c.type, c.N); c.M = Object.fromEntries(c.f.T.map(m => [m.id, m]));
+    }
+  });
+  const speed = cfg.cats.filter(c => elim(c) && c.count >= 2), fs = cfg.cats.filter(c => !elim(c) && c.count);
+  const d0 = tm(cfg.dayStart), dEnd = tm(cfg.dayEnd);
+  let day = 1, t = tm(cfg.eventStart || cfg.dayStart) + OPEN_MIN; // hari 1: lomba mulai setelah opening
+  // Jalankan satu fase; item dibagi ke `par` mesin, pindah ke hari berikutnya kalau lewat jam selesai
+  const phase = (items, par, what, unit, gap = 5) => {
+    if (!items.length) return;
+    let cur = Array(par).fill(t), seg = {day, t0:t, k:0};
+    const close = () => { const mm = Math.min(par, +cfg.qualPar >= par ? par : +cfg.qualPar, seg.k); if (seg.k) B.push({day:seg.day, t0:seg.t0, t1:Math.max(...cur), m:mm > 1 ? `1–${mm}` : '1', what:`${what} (${seg.k} ${unit})`}); };
+    const bA = tm(cfg.breakAt || '00:00'), bL = cfg.breakAt ? +cfg.breakMin || 0 : 0;
+    const fix = (x, dur) => bL && x < bA + bL && x + dur > bA ? bA + bL : x;
+    items.forEach(it => {
+      let i = cur.indexOf(Math.min(...cur)), st = fix(cur[i], it.dur);
+      if (st + it.dur > dEnd && cur[i] > d0) { close(); day++; cur = Array(par).fill(d0); seg = {day, t0:d0, k:0}; i = 0; st = fix(d0, it.dur); }
+      else if (st !== cur[i] && seg.k) { close(); seg = {day, t0:st, k:0}; }
+      else if (st !== cur[i]) seg.t0 = st;
+      it.push(day, i+1, st); cur[i] = st + it.dur; seg.k++;
+    });
+    close(); t = Math.max(...cur) + gap;
+  };
+  const qp = +cfg.qualPar, lanes = qp * (+cfg.qualPerM || 1);
+  speed.forEach(c => phase(c.players.map((p,i) => ({dur:+cfg.qualMin, push:(day, lane, t) => {
+    const m = (lane - 1) % qp + 1, pad = Math.floor((lane - 1) / qp) + 1;
+    const s = {day, m, pad, t, dur:+cfg.qualMin, cat:c, kind:'q', i, songs:poolOf(c).slice(0,2), what:T(`Kualifikasi ${c.name}, urutan ke-${i+1}`, `${c.name} qualifier, #${i+1}`) + (lanes > qp ? (pad === 1 ? T(', pad kiri', ', left pad') : T(', pad kanan', ', right pad')) : ''), names:() => [p.name]};
+    S.push(s); p.q = demo && ended(s, n) ? Math.round(1700000 + rnd(i, ci0(c))*280000) : null; }})), lanes, T('Kualifikasi ', 'Qualifier: ') + c.name, T('pemain', 'players')));
+  speed.forEach(c => { c.qualEnd = Math.max(...S.filter(s => s.cat === c).map(s => s.t + s.dur)); c.qualDay = Math.max(...S.filter(s => s.cat === c).map(s => s.day));
+    if (c.players.every(p => p.q != null)) c.seeds = c.players.map((p,i) => ({...p, reg:i+1})).sort((a,b) => b.q - a.q).slice(0, c.N); });
+  fs.forEach(c => phase(c.players.map((p,i) => ({dur:+cfg.perfMin, push:(day, m, t) => {
+    const s = {day, m, t, dur:+cfg.perfMin, cat:c, kind:'q', i, songs:[fsSong(c, p, 0, i)], what:T(`${c.name} sesi 1, urutan ke-${i+1}`, `${c.name} session 1, #${i+1}`), names:() => [p.name]};
+    S.push(s); p.q = scoreOf(1, p.name) ?? (demo && ended(s, n) ? Math.round(60 + rnd(i, 99+ci0(c))*38) : null); p.q2 = scoreOf(2, p.name); }})), 1, c.name + T(' sesi 1', ' session 1'), T('tim', 'teams')));
+  const fs1 = {day, t:t - 5};
+  // Babak awal: bergantian per babak antar kategori
+  speed.forEach(c => { const o = c.f.T.slice().sort((a,b) => depth(c,'W'+a.id) - depth(c,'W'+b.id) || a.id - b.id);
+    c.early = o.filter(m => !m.stage && !isBye(c, m.id)); c.late = o.filter(m => m.stage && !isBye(c, m.id)); });
+  const maxD = Math.max(0, ...speed.flatMap(c => c.early.map(m => depth(c, 'W'+m.id))));
+  speed.forEach(c => { for (let d = 1; d <= maxD; d++) {
+    const ms = c.early.filter(m => depth(c, 'W'+m.id) === d);
+    phase(ms.map(m => ({dur:+cfg.matchMin, push:(day, mm, t) => S.push(slot(c, day, mm, t, +cfg.matchMin, m))})), +cfg.matchPar, `${c.name} · ${[...new Set(ms.map(m => rT(m.r)))].join(' + ')}`, T('pertandingan', 'matches'), 0);
+  } t += 5; }); // jeda 5 menit ganti kategori (pool lagu berbeda)
+  // Freestyle sesi 2: hari yang sama dengan jeda minimal (1-3 jam), atau di hari berikutnya
+  if (fs.length) {
+    if (cfg.fsSameDay === 'tidak') { if (day === fs1.day) { day++; t = d0; } }
+    else if (day === fs1.day && t < fs1.t + (+cfg.fsGapH || 1) * 60) t = fs1.t + (+cfg.fsGapH || 1) * 60;
+  }
+  fs.forEach(c => phase(order2(c).map((p,i) => ({dur:+cfg.perfMin, push:(day, m, t) => S.push({day, m, t, dur:+cfg.perfMin, cat:c, kind:'p2', i, songs:[fsSong(c, p, 1, i)], what:T(`${c.name} sesi 2, urutan ke-${i+1}`, `${c.name} session 2, #${i+1}`), names:() => [p.name]})})), 1, c.name + T(' sesi 2', ' session 2'), T('tim', 'teams')));
+  // Semifinal dan babak setelahnya tetap di semua mesin; hanya final Bo3 yang satu per satu di panggung
+  const lateMax = Math.max(0, ...speed.flatMap(c => c.late.filter(m => !m.bo3).map(m => depth(c, 'W'+m.id))));
+  speed.forEach(c => { for (let d = 1; d <= lateMax; d++) {
+    const ms = c.late.filter(m => !m.bo3 && depth(c, 'W'+m.id) === d);
+    phase(ms.map(m => ({dur:+cfg.stageMin, push:(day, mm, t) => S.push(slot(c, day, mm, t, +cfg.stageMin, m))})), +cfg.matchPar, `${c.name} · ${[...new Set(ms.map(m => rT(m.r)))].join(' + ')}`, T('pertandingan', 'matches'), 0);
+  } t += 5; });
+  speed.forEach(c => phase(c.late.filter(m => m.bo3).map(m => ({dur:+cfg.bo3Min, push:(day, mm, t) => S.push(slot(c, day, mm, t, +cfg.bo3Min, m))})), 1, `${c.name} · ${T('final di panggung', 'final on stage')}`, T('pertandingan', 'matches')));
+  c_end = t - 5; c_endDay = day;
+  // Hasil contoh: pertandingan yang sudah lewat dimenangkan sisi atas
+  if (demo) S.filter(s => s.id && ended(s, n)).sort((a,b) => a.day - b.day || a.t - b.t).forEach(s => {
+    const c = s.cat, m = c.M[s.id]; if (m.reset) return;
+    if (who(c, m.a).ph || who(c, m.b).ph) return;
+    const r = rnd(s.id, ci0(c) + 7);
+    if (m.bo3) { const w = r < 0.62 ? 'a' : 'b', l = r < 0.31 || r > 0.81 ? 0 : 1; c.res[s.id] = w; c.msc[s.id] = w === 'a' ? {a:2, b:l} : {a:l, b:2}; }
+    else { const A = Math.round(850000 + rnd(s.id, ci0(c) + 11) * 150000), Bv = Math.round(850000 + rnd(s.id + 50, ci0(c) + 13) * 150000); c.res[s.id] = A >= Bv ? 'a' : 'b'; c.msc[s.id] = {a:A, b:Bv}; }
+    c.memo = {};
+  });
+}
+let c_endDay = 1;
+let c_end = 0;
+const OPEN_MIN = 30, CLOSE_MIN = 30; // opening (sambutan, foto) dan penutupan (hadiah, foto)
+const ci0 = c => c.ci * 13;
+// Lagu pertandingan: Bo1 satu lagu, Bo3 tiga lagu, diambil dari pool kategori (selain 2 lagu kualifikasi)
+const matchSongs = (c, mt) => { const p = poolOf(c), rest = p.length > 2 ? p.slice(2) : p; if (!rest.length) return []; const k = mt.bo3 ? 3 : 1, o = Math.floor(rnd(mt.id, c.ci) * rest.length); return Array.from({length:Math.min(k, rest.length)}, (_,j) => rest[(o + j) % rest.length]); };
+const fsSong = (c, p, k, i) => { const r = p.songs?.[k]; if (r && r.title) return r.title + ' (' + r.src + ')'; const pool = poolOf(c); return pool.length ? pool[(i * 3 + k * 5) % pool.length] : ''; };
+const songNow = (s, n) => { const a = s.songs || []; if (!a.length) return ''; const i = n && n.day === s.day ? Math.min(a.length - 1, Math.max(0, Math.floor((n.t - s.t) / s.dur * a.length))) : 0; return a[i]; };
+const slot = (c, day, m, t, dur, mt) => ({day, m, t, dur, cat:c, id:mt.id, songs:matchSongs(c, mt), what:`${c.name} · M${mt.id} ${rT(mt.r)}`, names:() => [who(c, mt.a), who(c, mt.b)].map(x => x.name || x.ph || 'bye')});
+const order2 = c => c.players.every(p => p.q != null) && c.count ? c.players.slice().sort((a,b) => a.q - b.q) : c.players.slice();
+
+// ---------- Tampilan ----------
+const status = (s, n) => !n || n.day < s.day || (n.day === s.day && n.t < s.t) ? 'wait' : (n.day === s.day && n.t < s.t + s.dur ? 'on' : 'done');
+const LBLS = {id:{wait:'Menunggu', on:'Main sekarang', done:'Selesai'}, en:{wait:'Waiting', on:'Playing now', done:'Done'}};
+const LBL = new Proxy({}, {get:(o,k) => LBLS[LANG][k]});
+const tabs = (box, cur, list, fn) => { $(box).innerHTML = list.map(([k,l]) => `<button data-k="${k}" aria-pressed="${k == cur}">${esc(l)}</button>`).join(''); $(box).onclick = e => { const k = e.target.closest('button')?.dataset.k; if (k != null) fn(+k); }; };
+const dateLabel = d => { if (!cfg.eventDate) return 'tanggal menyusul'; const [y,mo,da] = cfg.eventDate.split('-').map(Number); return new Date(y, mo-1, da + d - 1).toLocaleDateString(LOC(), {weekday:'long', day:'numeric', month:'long', year:'numeric'}); };
+
+function renderLive(){
+  const n = now(), ms = Array.from({length:Math.max(+cfg.qualPar, +cfg.matchPar, 1)}, (_,i) => i+1);
+  $('clock').textContent = !n ? T('Tanggal event menyusul.', 'Event date to be announced.')
+    : n.day < 1 ? T(`Event dimulai ${dateLabel(1)} pukul ${cfg.eventStart || '12:00'} WIB (registrasi ${cfg.regStart || '11:00'}). Panel ini aktif otomatis di hari H.`, `The event starts ${dateLabel(1)} at ${cfg.eventStart || '12:00'} WIB (check-in ${cfg.regStart || '11:00'}). This panel goes live on event day.`)
+    : n.day > Math.max(+cfg.days, c_endDay) ? T('Event sudah selesai. Terima kasih sudah datang!', 'The event is over. Thanks for coming!')
+    : T(`Hari ${n.day}, pukul ${hm(n.t)} WIB`, `Day ${n.day}, ${hm(n.t)} WIB`) + (demo ? T(' (contoh)', ' (sample)') : '');
+  $('machines').innerHTML = ms.map(m => {
+    const mine = S.filter(s => s.m === m).sort((a,b) => a.day - b.day || a.t - b.t);
+    const curs = n ? mine.filter(s => status(s,n) === 'on') : [], cur = curs[0] && {...curs[0], names:() => curs.flatMap(x => x.names()), what: curs.length > 1 ? curs[0].what.replace(/, (urutan|pad).*$/, '') + ` (${curs.length} ${T('pemain', 'players')})` : curs[0].what}, nx = mine.find(s => status(s,n) === 'wait');
+    return `<div class="mc"><h3>${m === 1 ? T('Mesin 1 · panggung', 'Machine 1 · stage') : T('Mesin ', 'Machine ') + m}</h3>${cur ? `<span class="tag">${T('Main sekarang', 'Playing now')}</span><div class="now">${esc(cur.names().join(' vs '))}</div>${songNow(curs[0], n) ? `<div class="song">♪ ${esc(songNow(curs[0], n))}${curs[0].songs.length > 1 ? ` <span>(${T('lagu', 'song')} ${curs[0].songs.indexOf(songNow(curs[0], n)) + 1}/${curs[0].songs.length})</span>` : ''}</div>` : ''}<div class="nx">${esc(cur.what)}</div>` : `<div class="now">${n && n.day >= 1 && n.day <= Math.max(+cfg.days, c_endDay) ? T('Jeda / pemanasan', 'Break / warm-up') : T('Belum mulai', 'Not started')}</div>`}
+      ${nx ? `<div class="nx" style="margin-top:8px">${T('Berikutnya', 'Next')} ${n && n.day === nx.day ? '' : T('hari ', 'day ') + nx.day + ' '}${hm(nx.t)}: ${esc(nx.names().join(' vs '))}</div>` : ''}</div>`;
+  }).join('');
+}
+
+function renderHits(){
+  const q = $('q').value.trim().toLowerCase(), n = now();
+  if (q.length < 2) { $('hits').innerHTML = ''; return; }
+  const hits = S.filter(s => s.names().some(x => x.toLowerCase().includes(q))).sort((a,b) => a.day - b.day || a.t - b.t);
+  $('hits').innerHTML = hits.length ? hits.map(s => { const st = status(s,n);
+    return `<div class="hit"><b>${T('Hari', 'Day')} ${s.day}, ${hm(s.t)} · ${T('Mesin', 'Machine')} ${s.m}</b> <span class="st ${st}">${LBL[st]}</span><div>${esc(s.what)}</div><div class="mut">${esc(s.names().join(' vs '))}</div>${s.songs && s.songs.length ? `<div class="song">♪ ${esc(s.songs.join(' · '))}</div>` : ''}</div>`; }).join('')
+    : `<p class="mut">${T('Nama tidak ditemukan. Cek ejaan tag yang kamu pakai saat mendaftar, atau tanya meja registrasi.', 'Name not found. Check the spelling of the tag you registered with, or ask the registration desk.')}</p>`;
+}
+
+function renderSched(){
+  const days = Math.max(+cfg.days || 1, c_endDay), out = [], n = now();
+  for (let d = 1; d <= days; d++) {
+    const ev = tm(cfg.eventStart || cfg.dayStart);
+    const rows = (d === 1 ? [[tm(cfg.mallOpen || '10:00'), tm(cfg.regStart || '11:00'), '–', T('Mall buka, persiapan panitia dan kalibrasi mesin', 'Mall opens, staff setup and machine calibration')], [tm(cfg.regStart || '11:00'), ev, '–', T('Registrasi ulang peserta dan pemanasan', 'Player check-in and warm-up')], [ev, ev + OPEN_MIN, '1', T('Opening: sambutan dan foto bersama', 'Opening: speeches and group photo')]] : [[tm(cfg.dayStart) - 60, tm(cfg.dayStart), '–', T('Kalibrasi mesin dan pemanasan', 'Machine calibration and warm-up')]])
+      .concat(B.filter(b => b.day === d).map(b => [b.t0, b.t1, b.m, b.what]));
+    if (d === c_endDay) rows.push([c_end, c_end + CLOSE_MIN, '1', T('Penutupan: pengumuman juara, pembagian hadiah, dan foto bersama', 'Closing: winners, prizes and group photo')]);
+    const bA = tm(cfg.breakAt || '00:00'), bL = +cfg.breakMin || 0;
+    if (cfg.breakAt && bL && rows.some(r => r[1] > bA)) rows.push([bA, bA + bL, '–', T('Istirahat', 'Break')]);
+    rows.sort((a,b) => a[0] - b[0]);
+    out.push(`<div><h3>${T('Hari', 'Day')} ${d} · ${esc(dateLabel(d))}</h3><table class="stack"><thead><tr><th>${T('Jam', 'Time')}</th><th>${T('Mesin', 'Machine')}</th><th>${T('Kegiatan', 'Activity')}</th></tr></thead><tbody>${rows.map(r => { const k = !n || n.day < d || (n.day === d && n.t < r[0]) ? '' : n.day === d && n.t < r[1] ? 'now' : 'past';
+      return `<tr class="${k}"><td>${hm(r[0])}–${hm(r[1])}${k === 'now' ? ` <span class="nowtag">${T('Sekarang', 'Now')}</span>` : ''}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`; }).join('')}</tbody></table></div>`);
+  }
+  $('sched').innerHTML = out.join('');
+}
+
+// Daftar peserta: semua kategori atau satu kategori, bisa dicari per nama atau negara
+let pc = -1;
+// ---------- Mode Online: skor per babak, urut dari total tertinggi ----------
+const ONL = () => cfg.format === 'Online';
+const okey = (c, p) => c.name + '|' + p.name;
+const oscore = (c, p) => { const v = (ST.oscores[VIEW] || {})[okey(c, p)]; return Array.isArray(v) ? v.slice(0, +cfg.rounds) : []; };
+const otot = v => v.reduce((a, x) => a + (+x || 0), 0);
+const oranked = c => (c.players || []).map(p => ({p, v: oscore(c, p)})).map(x => ({...x, t: otot(x.v), has: x.v.some(y => y != null && y !== '')}))
+  .sort((a, b) => (b.has - a.has) || (b.t - a.t) || (Math.max(0, ...b.v.map(Number).filter(n => !isNaN(n))) - Math.max(0, ...a.v.map(Number).filter(n => !isNaN(n)))) || a.p.name.localeCompare(b.p.name));
+let lc = 0;
+function renderBoard(){
+  document.body.classList.toggle('online', ONL());
+  if (!ONL()) return;
+  if (!cfg.cats[lc]) lc = 0;
+  tabs('lbTabs', lc, cfg.cats.map((c,i) => [i, c.name]), k => { lc = k; renderBoard(); });
+  const c = cfg.cats[lc], R = +cfg.rounds;
+  if (!c) { $('lbTable').innerHTML = ''; return; }
+  const rows = oranked(c);
+  $('lbNote').textContent = T(`${R} babak. Peringkat dari total skor semua babak, tertinggi di atas.`, `${R} rounds. Ranked by the total of all rounds, highest first.`);
+  const played = v => v.filter(y => y != null && y !== '').length;
+  $('lbTable').innerHTML = rows.length ? `<thead><tr><th>Rank</th><th>Nickname PIU</th><th>${T('Negara', 'Country')}</th><th>${T('Jumlah main', 'Played')}</th>${Array.from({length:R}, (_,i) => `<th>${T('Skor ke-', 'Score ')}${i+1}</th>`).join('')}<th>Total</th></tr></thead><tbody>${rows.map((x,i) => `<tr${i < 3 && x.has ? ' class="ok"' : ''}><td>${x.has ? i + 1 : '–'}</td><td><b>${esc(x.p.nick || x.p.name)}</b>${x.p.nick && x.p.nick !== x.p.name ? `<br><small>${esc(x.p.name)}</small>` : ''}</td><td>${flag(x.p.cc)} ${esc(cname(x.p.cc))}</td><td>${played(x.v)}/${R}</td>${Array.from({length:R}, (_,r) => `<td>${x.v[r] != null && x.v[r] !== '' ? dots(x.v[r]) : '–'}</td>`).join('')}<td><b>${x.has ? dots(x.t) : '–'}</b></td></tr>`).join('')}</tbody>`
+    : `<tbody><tr><td>${T('Belum ada peserta.', 'No players yet.')}</td></tr></tbody>`;
+}
+function renderPeserta(){
+  tabs('pTabs', pc, [[-1, T('Semua', 'All')]].concat(cfg.cats.map((c,i) => [i, c.name])), k => { pc = k; renderPeserta(); });
+  const q = $('pq').value.trim().toLowerCase();
+  const all = cfg.cats.flatMap((c,i) => pc !== -1 && pc !== i ? [] : (c.players || []).map(p => ({p, c})));
+  const rows = all.filter(({p}) => !q || p.name.toLowerCase().includes(q) || (p.cc && cname(p.cc).toLowerCase().includes(q)));
+  const nCc = new Set(all.map(({p}) => p.cc).filter(Boolean)).size, nw = now();
+  const playing = new Set(nw ? S.filter(s => status(s, nw) === 'on').flatMap(s => s.names()) : []);
+  $('pNote').textContent = DRAFT() ? T('Daftar peserta tampil setelah event dipublikasikan.', 'The player list appears once the event is published.') : REAL() ? T('Daftar ini berisi pendaftaran yang sudah masuk.', 'This list shows the registrations received so far.') : T('Nama di daftar ini masih contoh (mode simulasi).', 'Names in this list are samples (simulation mode).');
+  $('pCount').textContent = T(`${all.length} pendaftaran dari ${nCc} negara${q ? `, ${rows.length} cocok dengan pencarian` : ''}.`, `${all.length} entries from ${nCc} countries${q ? `, ${rows.length} match your search` : ''}.`);
+  $('pTable').innerHTML = `<thead><tr><th>No</th><th>${T('Nama', 'Name')}</th><th>${T('Negara', 'Country')}</th><th>${T('Kategori', 'Category')}</th></tr></thead><tbody>${rows.map(({p,c},i) => `<tr${playing.has(p.name) ? ' class="playing"' : ''}><td>${i+1}</td><td>${esc(p.name)}${playing.has(p.name) ? ` <span class="playtag">${T('MAIN', 'PLAYING')}</span>` : ''}</td><td>${flag(p.cc)} ${esc(p.cc ? cname(p.cc) : '–')}</td><td>${esc(c.name)}</td></tr>`).join('') || `<tr><td colspan="4">${T('Tidak ada peserta yang cocok.', 'No matching entries.')}</td></tr>`}</tbody>`;
+}
+$('pq').oninput = renderPeserta;
+
+let qc = 0, bc = 0, fc = 0;
+function renderQueue(){
+  const n = now(); if (!cfg.cats[qc]) qc = 0;
+  tabs('qTabs', qc, cfg.cats.map((c,i) => [i, c.name]), k => { qc = k; renderQueue(); });
+  const c = cfg.cats[qc]; if (!c) { $('queue').innerHTML = ''; return; }
+  const top = c.seeds ? new Set(c.seeds.map(s => s.name)) : null;
+  const qs = S.filter(s => s.cat === c && s.kind === 'q'), ranked = qs.filter(s => c.players[s.i].q != null).sort((a,b) => c.players[b.i].q - c.players[a.i].q);
+  const rows = ranked.concat(qs.filter(s => c.players[s.i].q == null)).map((s, k) => { const p = c.players[s.i], st = status(s,n);
+    return `<tr${p.q != null && top && top.has(p.name) ? ' class="ok"' : ''}><td>${p.q != null ? '#' + (k+1) : s.i+1}</td><td>${esc(p.name)}</td><td>${flag(p.cc)} ${esc(p.cc ? cname(p.cc) : '')}</td><td>${s.day > 1 ? 'H' + s.day + ' ' : ''}${hm(s.t)}</td><td>${s.m}${s.pad && +cfg.qualPerM > 1 ? (s.pad === 1 ? T(' · kiri', ' · left') : T(' · kanan', ' · right')) : ''}</td><td>${p.q != null ? p.q.toLocaleString('id-ID') + (top && top.has(p.name) ? T(' ✓ lolos', ' ✓ qualified') : '') : '–'}</td><td><span class="st ${st}">${LBL[st]}</span></td></tr>`; }).join('');
+  const f0 = S.find(s => s.cat === c && s.kind === 'q');
+  $('queue').innerHTML = `<p class="mut">${f0 ? (elim(c) ? T(`Hari ${f0.day} mulai pukul ${hm(f0.t)}, ${cfg.qualPar} mesin × ${cfg.qualPerM || 1} pemain (${cfg.qualPar * (cfg.qualPerM || 1)} sekaligus). Kalau tersisa 2 pemain, mereka main di 2 mesin berbeda.`, `Day ${f0.day} from ${hm(f0.t)}, ${cfg.qualPar} machines × ${cfg.qualPerM || 1} players (${cfg.qualPar * (cfg.qualPerM || 1)} at once). If 2 players are left, they play on 2 different machines.`) : T(`Hari ${f0.day} mulai pukul ${hm(f0.t)}, di 1 mesin.`, `Day ${f0.day} from ${hm(f0.t)}, on 1 machine.`)) : ''} ${c.count} ${elim(c) ? T(`pemain, ${c.N} besar masuk bracket`, `players, top ${c.N} advance to the bracket`) : T('tim', 'teams')}.</p><div class="scroll"><table class="stack"><thead><tr><th>${T('Peringkat / urutan', 'Rank / order')}</th><th>${elim(c) ? T('Pemain', 'Player') : T('Tim', 'Team')}</th><th>${T('Negara', 'Country')}</th><th>${T('Perkiraan jam', 'Est. time')}</th><th>${T('Mesin', 'Machine')}</th><th>${elim(c) ? T('Total skor', 'Total score') : T('Skor', 'Score')}</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function renderBracket(){
+  const list = cfg.cats.map((c,i) => [i, c]).filter(([,c]) => elim(c));
+  if (!list.length) { $('bTabs').innerHTML = ''; $('bDesc').textContent = T('Tidak ada kategori dengan bracket.', 'No category uses a bracket.'); $('bracketBox').innerHTML = ''; return; }
+  if (!list.some(([i]) => i === bc)) bc = list[0][0];
+  tabs('bTabs', bc, list.map(([i,c]) => [i, c.name]), k => { bc = k; renderBracket(); });
+  const c = cfg.cats[bc];
+  $('bDesc').textContent = T(`${typeL(c.type)}, ${c.N} besar kualifikasi masuk bracket.`, `${typeL(c.type)}, the top ${c.N} qualifiers enter the bracket.`) + (c.count < c.N ? T(` Peserta ${c.count} orang, jadi seed teratas mendapat bye.`, ` With ${c.count} players, the top seeds get byes.`) : '') + T(' Final dimainkan Best of 3.', ' Finals are Best of 3.');
+  if (c.count < 2) { $('bracketBox').innerHTML = `<p class="note">${T('Peserta kurang dari 2.', 'Fewer than 2 players.')}</p>`; return; }
+  const card = m => { const s = S.find(x => x.cat === c && x.id === m.id), res = c.res[m.id] || winner(c, m.id);
+    const sc = c.msc[m.id], fmt = v => v == null ? '' : m.bo3 ? v : v.toLocaleString(LOC());
+    const row = (ref, side) => { const w = who(c, ref);
+      return `<div class="p ${res === side ? 'win' : ''}">${w.name ? `<span>${flag(w.cc)} ${esc(w.name)} <small class="mut">${esc(w.cc ? cname(w.cc) : '')} · #${w.seed ?? ''}</small></span><b>${fmt(sc?.[side])}</b>` : `<span class="ph">${w.bye ? 'bye' : esc(w.ph)}</span>`}</div>`; };
+    const sides = sc && sc.b > sc.a ? ['b','a'] : ['a','b'];
+    return `<div class="mt"><div class="h"><span>M${m.id}</span><span>${s ? `${T('Hari', 'Day')} ${s.day} ${hm(s.t)} · ${T('Mesin', 'Machine')} ${s.m}` : T('otomatis (bye)', 'automatic (bye)')}</span></div>${sides.map(x => row(m[x], x)).join('')}${s && s.songs.length ? `<div class="h" style="border:0;border-top:1px solid var(--line)">♪ ${esc((st => st === 'on' ? songNow(s, now()) : s.songs.join(' · '))(status(s, now())))}</div>` : ''}</div>`; };
+  $('bracketBox').innerHTML = (c.seeds ? '' : `<p class="note">${T(`Nama pemain muncul setelah kualifikasi selesai, sekitar pukul ${hm(c.qualEnd)} hari ${c.qualDay}.`, `Player names appear after qualifying ends, around ${hm(c.qualEnd)} on day ${c.qualDay}.`)}</p>`)
+    + c.f.rows.filter(([,r]) => r.length).map(([h, r]) => `<h3 class="side">${h}</h3><div class="br">${r.map(rn => `<div class="rd"><h3>${esc(rT(rn))}</h3>${c.f.T.filter(m => m.r === rn).map(card).join('')}</div>`).join('')}</div>`).join('');
+}
+
+function renderScore(){
+  const list = cfg.cats.map((c,i) => [i, c]).filter(([,c]) => !elim(c));
+  $('freestyle').hidden = !list.length; if (!list.length) return;
+  if (!list.some(([i]) => i === fc)) fc = list[0][0];
+  tabs('fTabs', fc, list.map(([i,c]) => [i, c.name]), k => { fc = k; renderScore(); });
+  $('fTabs').hidden = list.length < 2;
+  const c = cfg.cats[fc];
+  const tot = p => p.q == null && p.q2 == null ? null : Math.round(((p.q || 0) + (p.q2 || 0)) * 10) / 10;
+  const rows = (c.players.some(p => tot(p) != null) ? c.players.slice().sort((a,b) => (tot(b) ?? -1) - (tot(a) ?? -1)) : c.players).map(p => { const a = S.find(s => s.cat === c && s.kind === 'q' && c.players[s.i] === p), b = S.find(s => s.cat === c && s.kind === 'p2' && s.names()[0] === p.name);
+    return `<tr><td>${esc(p.name)}</td><td>${flag(p.cc)}</td><td>${a ? `H${a.day} ${hm(a.t)} (#${a.i+1})` : '–'}</td><td>${b ? 'H' + b.day + ' ' + hm(b.t) + ' (#' + (b.i+1) + ')' : '–'}</td><td>${p.q ?? '–'}</td><td>${p.q2 ?? '–'}</td><td>${tot(p) ?? '–'}</td></tr>`; }).join('');
+  $('fsTable').innerHTML = `<thead><tr><th>${T('Tim', 'Team')}</th><th>${T('Negara', 'Country')}</th><th>${T('Penampilan 1', 'Performance 1')}</th><th>${T('Penampilan 2', 'Performance 2')}</th><th>${T('Skor 1', 'Score 1')}</th><th>${T('Skor 2', 'Score 2')}</th><th>Total</th></tr></thead><tbody>${rows}</tbody>`;
+}
+
+function renderInfo(){
+  $('catTable').innerHTML = `<thead><tr><th>${T('Kategori', 'Category')}</th><th>Format</th><th>${T('Level chart', 'Chart levels')}</th></tr></thead><tbody>${cfg.cats.map(c => `<tr><td>${esc(c.name)}</td><td>${esc(typeL(c.type))}${elim(c) ? ', ' + T(c.N + ' besar', 'top ' + c.N) : ''}</td><td>${esc(c.level || '')}</td></tr>`).join('')}</tbody>`;
+  $('catFact').textContent = cfg.cats.length + T(' kategori', ' categories');
+  if (cfg.eventDate) { const [y,mo,da] = cfg.eventDate.split('-').map(Number), f = d => new Date(y, mo-1, da + d), a = f(0), b = f((+cfg.days || 1) - 1), o = {day:'numeric', month:'long', year:'numeric'};
+    $('dateFact').textContent = +cfg.days === 1 ? a.toLocaleDateString(LOC(), o) : a.getMonth() === b.getMonth() ? `${a.getDate()}–${b.toLocaleDateString(LOC(), o)}` : `${a.toLocaleDateString(LOC(), {day:'numeric', month:'long'})} – ${b.toLocaleDateString(LOC(), o)}`; }
+}
+
+let WORLD = null;
+(typeof fetch === 'function' ? fetch('world.json') : Promise.reject()).then(r => r.json()).then(j => { WORLD = j; renderMap(); }).catch(() => { WORLD = false; renderMap(); });
+function renderMap(){
+  const cnt = {};
+  cfg.cats.forEach(c => (c.players || []).forEach(p => { if (p.cc) cnt[p.cc] = (cnt[p.cc] || 0) + 1; }));
+  const list = Object.entries(cnt).sort((a,b) => b[1] - a[1]);
+  $('mapTitle').textContent = T(`Peserta dari ${list.length} negara`, `Players from ${list.length} countries`);
+  $('ccList').innerHTML = list.map(([cc,n]) => `<span class="ccx">${flag(cc)} ${esc(cname(cc))} <b>${n}</b></span>`).join('');
+  if (!WORLD) { $('map').innerHTML = WORLD === false ? '' : '<p class="note">Memuat peta…</p>'; return; }
+  $('map').innerHTML = `<svg viewBox="${WORLD.vb}" role="img" aria-label="${T('Peta dunia negara peserta', 'World map of participating countries')}">${Object.entries(WORLD.p).map(([cc,d]) => `<path d="${d}" class="${cnt[cc] ? 'on' : ''}"><title>${esc(cname(cc))}${cnt[cc] ? ': ' + cnt[cc] + T(' peserta', ' entries') : ''}</title></path>`).join('')}</svg>`;
+}
+
+// ---------- Hadiah ----------
+const isSpeed = c => elim(c) && regKind(c) !== 'coop';
+const isFS = c => !elim(c);
+const catW = c => { const n = c.name.toLowerCase(); return regKind(c) === 'fs' ? 4.5 : regKind(c) === 'old' ? 4 : regKind(c) === 'coop' ? 2 : /expert/.test(n) ? 3.5 : /advanc/.test(n) ? 1.5 : /beginner/.test(n) ? 1 : 1.5; };
+const RANKW = [1, .65, .45, .35, .3, .26, .23, .2, .18, .16];
+// Aturan antar kategori: tiap peringkat Freestyle > peringkat yang sama di semua Speed; Juara 1 Advanced < Juara 3 Expert.
+const prizeRules = cats => { const out = [], sp = cats.filter(isSpeed), adv = cats.find(c => /advanc/i.test(c.name)), exp = cats.find(c => /expert/i.test(c.name));
+  cats.filter(isFS).forEach(f => f.prizes.forEach((v, i) => sp.forEach(s => { if (s.prizes[i] != null && !(v > s.prizes[i])) out.push({hi:f, hr:i, lo:s, lr:i, msg:`Juara ${i+1} ${f.name} harus lebih besar dari Juara ${i+1} ${s.name}`}); })));
+  if (adv && exp && adv.prizes[0] != null && exp.prizes[2] != null && !(exp.prizes[2] > adv.prizes[0])) out.push({hi:exp, hr:2, lo:adv, lr:0, msg:`Juara 3 ${exp.name} harus lebih besar dari Juara 1 ${adv.name}`});
+  cats.forEach(c => c.prizes.forEach((v, i) => { if (i && v > c.prizes[i-1]) out.push({msg:`${c.name}: Juara ${i+1} lebih besar dari Juara ${i}`}); }));
+  return out; };
+// Bagi otomatis: bobot kategori x bobot peringkat, kelipatan Rp50.000, total tepat sama dengan pool, lalu perbaiki aturan yang belum terpenuhi.
+function autoPrizes(cats, pool, unit = 50000){
+  const slots = cats.flatMap(c => c.prizes.map((_, i) => ({c, i, w: catW(c) * (RANKW[i] ?? .15)}))), sw = slots.reduce((a,x) => a + x.w, 0), units = Math.floor(pool / unit);
+  if (!slots.length || !sw) return;
+  slots.forEach(x => { x.raw = units * x.w / sw; x.u = Math.floor(x.raw); });
+  let left = units - slots.reduce((a,x) => a + x.u, 0);
+  [...slots].sort((a,b) => (b.raw - b.u) - (a.raw - a.u)).forEach(x => { if (left > 0) { x.u++; left--; } });
+  slots.forEach(x => x.c.prizes[x.i] = x.u * unit);
+  for (let k = 0; k < 2000; k++) { const v = prizeRules(cats).find(r => r.hi); if (!v) break; v.hi.prizes[v.hr] += unit; v.lo.prizes[v.lr] -= unit; }
+}
+const prizeTotal = cats => cats.reduce((a,c) => a + c.prizes.reduce((x,y) => x + (+y || 0), 0), 0);
+const showTitle = t => { ['heroTitle','navTitle','footTitle'].forEach(id => $(id).textContent = t); document.title = t; };
+const renderPrizes = () => { const cats = cfg.cats.filter(c => (c.prizes || []).length);
+  showTitle(cfg.title || DEFAULT.title);
+  const st = safeUrl(cfg.stream); $('streamWrap').hidden = !st; if (st) { $('streamLink').href = st; $('streamLink').textContent = T('Tonton live streaming', 'Watch the live stream'); }
+  $('feeMain').textContent = rp(+cfg.fee || 0);
+  $('feeText').textContent = T(`per pendaftaran untuk semua kategori: per pemain di Speed, per tim di Freestyle dan Co-op (harga sama berapa pun anggotanya).`, `per entry for every category: per player in Speed, per team in Freestyle and Co-op (same price whatever the team size).`)
+    + (cfg.format === 'Online' ? '' : T(' Sudah termasuk snack dan air minum 2 hari untuk tiap orang.', ' Includes snacks and drinking water for both days for each person.'))
+    + (+cfg.feeEarly ? T(` Early bird sampai ${cfg.earlyUntil || '-'} hanya ${rp(+cfg.feeEarly)}.`, ` Early bird until ${cfg.earlyUntil || '-'} is only ${rp(+cfg.feeEarly)}.`) : '')
+    + (+cfg.feeCombo && cfg.cats.some(c => c.type === 'score') ? T(` Ada potongan ${rp(+cfg.feeCombo)} kalau ikut Speed sekaligus Freestyle.`, ` ${rp(+cfg.feeCombo)} off when entering both Speed and Freestyle.`) : '');
+  const sp = String(cfg.sponsors || '').split('\n').map(l => l.split('|').map(x => x.trim())).filter(x => x[0]);
+  $('sponsor').hidden = !sp.length; document.querySelector('nav a[href="#sponsor"]').hidden = !sp.length;
+  $('spList').innerHTML = sp.map(([n, tier, info, link]) => { const u = safeUrl(link); return `<div class="pz"><h3>${esc(n)}</h3>${tier ? `<div class="sptier">${esc(tier)}</div>` : ''}${info ? `<p>${esc(info)}</p>` : ''}${u ? `<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${T('Kunjungi', 'Visit')} ›</a>` : ''}</div>`; }).join('');
+  $('prizeFact').textContent = T('Hadiah ', 'Prize pool ') + rp(prizeTotal(cats));
+  $('prizeTotal').textContent = T('Total hadiah ', 'Total prize pool ') + rp(prizeTotal(cats));
+  $('prizes').innerHTML = cats.map(c => `<div class="pz"><h3>${esc(c.name)}${['fs','coop'].includes(regKind(c)) ? T(' (per tim)', ' (per team)') : ''}</h3><div class="big">${rp(c.prizes[0])}</div><ol>${c.prizes.map(p => `<li>${rp(p)}</li>`).join('')}</ol></div>`).join(''); };
+
+// ---------- Admin ----------
+const MINS = Array.from({length:20}, (_,i) => i+1);
+const GL = [['format','Format lomba','sel',['Offline','Online']],['rounds','Jumlah babak (khusus Online)','sel',[1,2,3,4,5,6,7,8,9,10]],['eventDate','Tanggal hari 1','date'],['days','Lama event (hari)','sel',[1,2,3]],['mallOpen','Jam mall buka','time'],['regStart','Registrasi mulai (hari 1)','time'],['eventStart','Acara mulai, opening 30 menit (hari 1)','time'],['dayStart','Lomba mulai tiap hari','time'],['dayEnd','Lomba selesai paling lambat','time'],['qualPar','Mesin bersamaan saat kualifikasi','number'],['qualPerM','Pemain per mesin saat kualifikasi single','sel',[1,2]],['matchPar','Mesin bersamaan untuk pertandingan Speed','number'],['fsSameDay','Freestyle sesi 2 di hari yang sama?','sel',['ya','tidak']],['fsGapH','Kalau hari sama: jeda minimal sesi 1 ke 2 (jam)','sel',[1,2,3]],['breakAt','Istirahat mulai','time'],['breakMin','Lama istirahat (menit)','number'],['qualMin','Menit per pemain kualifikasi Speed (2 lagu)','sel',MINS],['matchMin','Menit per play Speed (babak awal)','sel',MINS],['stageMin','Menit per play Speed (fase final)','sel',MINS],['bo3Min','Menit per final Bo3','sel',MINS],['perfMin','Menit per penampilan Freestyle','sel',MINS]];
+let draft = null;
+function drawAdmin(d){
+  draft = clone(d);
+  $('aModeNote').textContent = REAL() ? 'Mode real: ini yang dilihat publik. Website memakai data pendaftar asli dan nilai juri.' : 'Mode simulasi: hanya terlihat olehmu selama login sebagai admin. Publik tetap melihat mode real.';
+  $('aJudges').value = ST.judges.join('\n');
+  $('aJudgePwNote').textContent = ST.judgePw ? 'Password juri sudah diatur. Isi kolom ini hanya untuk menggantinya.' : 'Password juri belum diatur, jadi juri belum bisa login.';
+  drawRegs(); drawScores(); drawPrizeAdmin(d);
+  $('aJudgeBox').hidden = !d.cats.some(c => c.type === 'score'); $('aScoresBox').hidden = $('aJudgeBox').hidden;
+  $('aCatalog').value = d.catalog || '';
+  setTimeout(formatUI);
+  $('aGlobal').innerHTML = GL.map(([k,l,t,o]) => t === 'sel' ? `<label>${l}<select id="g-${k}">${o.map(v => `<option${v == d[k] ? ' selected' : ''}>${v}</option>`).join('')}</select></label>` : `<label>${l}<input id="g-${k}" type="${t}" value="${esc(d[k])}"${t === 'number' ? ' min="1"' : ''}></label>`).join('');
+  $('pCat').innerHTML = d.cats.map((c,i) => `<option value="${i}">${esc(c.name)}</option>`).join('');
+  $('pRandCat').innerHTML = '<option value="all">Semua kategori (dibagi acak)</option>' + d.cats.map((c,i) => `<option value="${i}">${esc(c.name)}</option>`).join('');
+  $('aCats').innerHTML = d.cats.map((c,i) => `<div class="crow" data-i="${i}">
+    <label>Nama<input id="c${i}-name" value="${esc(c.name)}"></label>
+    <label>Jenis<select id="c${i}-type">${Object.entries(TYPES).map(([k,v]) => `<option value="${k}"${k === c.type ? ' selected' : ''}>${v}</option>`).join('')}</select></label>
+    ${VIEW === 'real' ? `<label>Maksimal peserta (0 = tanpa batas)<input id="c${i}-max" type="number" min="0" max="3000" value="${+c.max || 0}"></label>` : `<label>Peserta${parseList(c.list).length ? ' (dari daftar)' : ''}<input id="c${i}-count" type="number" min="0" max="300" value="${parseList(c.list).length || c.count}"${parseList(c.list).length ? ' disabled' : ''}></label>`}
+    <label${c.type === 'score' ? ' hidden' : ''}>Bracket<select id="c${i}-size">${[4,8,16,32,64].map(n => `<option${n == c.size ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
+    <label>Level chart<input id="c${i}-level" value="${esc(c.level || '')}"></label>
+    <button data-del="${i}" aria-label="Hapus ${esc(c.name)}">Hapus</button>
+    <label class="full plist"${VIEW === 'real' ? ' hidden' : ''}>Daftar ${c.type === 'score' ? 'tim' : 'pemain'}: satu per baris, "Nama, kode negara". Kosongkan untuk memakai nama contoh.<textarea id="c${i}-list" rows="3" placeholder="Kaito, JP">${esc(c.list || '')}</textarea></label>
+    <label class="full">Pool lagu, satu judul per baris. 2 lagu teratas jadi lagu wajib kualifikasi.<textarea id="c${i}-songs" rows="3">${esc(c.songs ?? POOLS[c.name] ?? '')}</textarea></label></div>`).join('');
+}
+function drawRegs(){
+  $('aRegs').innerHTML = ST.regs.length ? `<thead><tr><th>Kategori</th><th>Nama/tag</th><th>Nama lengkap</th><th>PIU Nickname</th><th>L/P</th><th>Tgl lahir</th><th>Usia</th><th>Anggota lain</th><th>Lagu</th><th>Negara</th><th>Email</th><th>WhatsApp</th><th>Masuk</th><th></th></tr></thead><tbody>${ST.regs.map(r => `<tr><td>${esc(r.cat)}</td><td>${esc(r.tag)}</td><td>${esc(r.full)}</td><td>${esc(r.nick || '–')}</td><td>${esc(r.gender || '–')}</td><td>${r.dob ? esc(new Date(r.dob + 'T00:00:00').toLocaleDateString('id-ID')) : '–'}</td><td>${r.dob ? ageOf(r.dob) : '–'}</td><td>${(r.members || []).slice(1).map(m => esc(`${m.full} (${m.nick}, ${m.gender}, ${m.dob ? ageOf(m.dob) : '?'} th, ${m.email}, ${m.wa})`)).join('<br>') || esc(r.member2 || '–')}</td><td>${r.songs ? r.songs.map(x => esc(x.src + (x.title ? ': ' + x.title : ''))).join(' / ') : '–'}</td><td>${flag(r.cc)} ${esc(cname(r.cc))}</td><td>${esc(r.email)}</td><td>${esc(r.wa)}</td><td>${esc(new Date(r.at).toLocaleDateString('id-ID'))}</td><td><button data-rdel="${esc(r.id)}">Hapus</button></td></tr>`).join('')}</tbody>`
+    : '<tbody><tr><td>Belum ada pendaftar. Peserta mendaftar lewat Login, lalu pilih Peserta.</td></tr></tbody>';
+}
+function drawScores(){
+  const sc = ST.scores[VIEW] || {}, teams = new Set([1,2].flatMap(s => Object.keys(sc[s] || {})));
+  $('aScores').innerHTML = teams.size ? `<thead><tr><th>Tim</th>${ST.judges.map(j => `<th>${esc(j)} S1</th><th>${esc(j)} S2</th>`).join('')}<th>Rata-rata S1</th><th>Rata-rata S2</th></tr></thead><tbody>${[...teams].map(t => `<tr><td>${esc(t)}</td>${ST.judges.map(j => `<td>${sc[1]?.[t]?.[j]?.t ?? '–'}</td><td>${sc[2]?.[t]?.[j]?.t ?? '–'}</td>`).join('')}<td>${scoreOf(1, t) ?? '–'}</td><td>${scoreOf(2, t) ?? '–'}</td></tr>`).join('')}</tbody>`
+    : '<tbody><tr><td>Belum ada nilai dari juri.</td></tr></tbody>';
+}
+$('aRegs').onclick = e => { const b = e.target.closest('[data-rdel]'); if (!b) return;
+  if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Yakin hapus?'; return; }
+  if (ONLINE) { api({a:'delreg', pw:auth.pw, id:b.dataset.rdel}).then(() => pull()).then(() => { all(); drawRegs(); }, () => alert(T('Gagal menghapus. Coba lagi.', 'Could not delete. Try again.'))); return; }
+  ST.regs = ST.regs.filter(r => r.id !== b.dataset.rdel); saveST(); all(); drawRegs(); };
+const setView = m => {
+  VIEW = m; try { KEEP.setItem('piu-view', m); } catch (e) {}
+  cfg = viewCfg(); editEv = false;
+  if (REAL() && demo) { demo = false; simPause(); }
+  all(); drawAdmin(restoreForm(formCfg()));
+};
+// Ganti mode: kembali ke pilihan simulasi atau real
+$('aSwitch').onclick = () => { adminChosen = false; editEv = false; try { KEEP.removeItem('piu-view'); } catch (e) {} route(); };
+$('aChoose').onclick = e => { const m = e.target.closest('button')?.dataset.mode; if (!m) return; adminChosen = true; setView(m); route(); };
+let adminChosen = false, editEv = false;
+// Edit event: buka pengaturan event yang sudah dipublikasikan (atau rancangan, kalau belum ada event)
+// Hapus event (dua kali tekan): kembali ke rancangan event. Pendaftar dan nilai juri tidak ikut terhapus.
+$('aDelEv').onclick = async () => { const b = $('aDelEv');
+  if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Yakin hapus event? Tekan sekali lagi'; return; }
+  b.dataset.sure = ''; b.textContent = 'Hapus event';
+  if (ONLINE) { try { await api({a:'delevent', pw:auth.pw}); await pull(); } catch (e) { alert('Gagal menghapus event. Coba lagi.'); return; } }
+  ST.published = false; ST.real = {...emptyReal(), v2: 1}; editEv = false; try { localStorage.setItem(STORE, JSON.stringify(ST)); } catch (e) {}
+  localStorage.removeItem('piu-form-real'); cfg = viewCfg(); all(); drawAdmin(formCfg()); };
+// Status pendaftaran: buka / tutup (berlaku untuk website publik dan dicek juga oleh server)
+$('aRegBtn').onclick = () => { const o = $('aRegOpts'); o.hidden = !o.hidden; $('aRegBtn').setAttribute('aria-expanded', !o.hidden); };
+$('aRegOpts').onclick = async e => { const v = e.target.closest('[data-reg]')?.dataset.reg; if (!v) return; const open = v === 'open';
+  if (ONLINE) { try { await api({a:'regstatus', pw:auth.pw, open}); await pull(); } catch (x) { alert('Gagal mengubah status pendaftaran. Coba lagi.'); return; } }
+  ST.regOpen = open; try { localStorage.setItem(STORE, JSON.stringify(ST)); } catch (x) {}
+  $('aRegOpts').hidden = true; $('aRegBtn').setAttribute('aria-expanded', 'false'); all(); };
+$('aEdit').onclick = () => { editEv = !editEv; if (editEv) drawAdmin(restoreForm(formCfg())); badge(); if (editEv) $('aSettings').scrollIntoView?.(); };
+function drawPrizeAdmin(d){
+  $('aCatInfo').textContent = parseCatalog(d.catalog).length ? parseCatalog(d.catalog).length + ' lagu di katalog.' : 'Katalog masih kosong.';
+  $('aFee').value = dots(d.fee); $('aFeeEarly').value = dots(d.feeEarly); $('aEarlyUntil').value = d.earlyUntil || ''; $('aFeeCombo').value = dots(d.feeCombo); $('aSponsors').value = d.sponsors || '';
+  $('aTitle').value = d.title || ''; $('aPool').value = dots(d.pool); $('aStream').value = d.stream || '';
+  $('aPrizeCats').innerHTML = d.cats.map((c,i) => `<div class="pzrow"><b>${esc(c.name)}</b><label>Jumlah juara<select id="pzn-${i}">${Array.from({length:11}, (_,n) => `<option${n === (c.prizes || []).length ? ' selected' : ''}>${n}</option>`).join('')}</select></label>
+    ${(c.prizes || []).map((p,r) => `<label>Juara ${r+1} (Rp)<input id="pz-${i}-${r}" class="money" inputmode="numeric" value="${dots(p)}"></label>`).join('')}</div>`).join('');
+  prizeCheck();
+}
+const readPrizes = d => { d.title = $('aTitle').value.trim() || DEFAULT.title; d.pool = undot($('aPool').value); d.stream = safeUrl($('aStream').value);
+  d.cats.forEach((c,i) => { const n = +($('pzn-' + i)?.value ?? (c.prizes || []).length); c.prizes = Array.from({length:n}, (_,r) => undot($('pz-' + i + '-' + r)?.value)); }); return d; };
+function prizeCheck(){
+  const d = readPrizes({cats: draft.cats.map(c => ({...c}))}), tot = prizeTotal(d.cats), rules = prizeRules(d.cats);
+  $('aPrizeMsg').innerHTML = `Total hadiah per kategori: <b>${rp(tot)}</b> dari pool ${rp(d.pool)}${tot === d.pool ? ' ✓' : ` (selisih ${rp(Math.abs(d.pool - tot))})`}` + (rules.length ? `<br>⚠ ${rules.map(r => esc(r.msg)).join('<br>⚠ ')}` : '<br>✓ Semua aturan hadiah terpenuhi.');
+}
+$('aPrize').oninput = e => { if (e.target.classList.contains('money')) { const t = e.target, end = t.value.length - t.selectionEnd; t.value = t.value.replace(/\D/g, '') ? dots(undot(t.value)) : ''; try { const p = Math.max(0, t.value.length - end); t.setSelectionRange(p, p); } catch (x) {} } prizeCheck(); if (e.target.id === 'aTitle') showTitle(e.target.value.trim() || DEFAULT.title); };
+$('aPrize').onchange = e => { if (e.target.id.startsWith('pzn-')) { const d = readAdmin(); drawAdmin(d); } };
+$('aAuto').onclick = () => { const d = readAdmin(); d.cats.forEach(c => c.prizes = c.prizes.map(() => 0)); autoPrizes(d.cats, d.pool); drawAdmin(d); };
+let oc = 0, oEdit = null;
+function drawOnlineAdmin(){
+  const on = cfg.format === 'Online'; $('aOnline').hidden = !on; if (!on) return;
+  if (!cfg.cats[oc]) oc = 0;
+  tabs('oTabs', oc, cfg.cats.map((c,i) => [i, c.name]), k => { oc = k; oEdit = null; drawOnlineAdmin(); });
+  const c = cfg.cats[oc], R = +cfg.rounds; if (!c) { $('oList').innerHTML = ''; return; }
+  $('oList').innerHTML = (c.players || []).length ? c.players.map(p => { const v = oscore(c, p), k = okey(c, p), open = oEdit === k;
+    return `<div class="orow${open ? ' open' : ''}"><button class="oname" data-ok="${esc(k)}" aria-expanded="${open}">${flag(p.cc)} ${esc(p.name)} <span>${v.some(x => x != null && x !== '') ? 'Total ' + dots(otot(v)) : 'Belum ada skor'}</span></button>
+    ${open ? `<div class="oedit">${Array.from({length:R}, (_,r) => `<label>Babak ${r+1}<input class="money" inputmode="numeric" id="os-${r}" value="${v[r] != null && v[r] !== '' ? dots(v[r]) : ''}"></label>`).join('')}<button class="pri" id="osSave">Simpan skor</button><span id="osMsg" role="status"></span></div>` : ''}</div>`; }).join('')
+    : '<p>Belum ada peserta di kategori ini.</p>';
+}
+$('oList').onclick = async e => {
+  const b = e.target.closest('[data-ok]'); if (b) { oEdit = oEdit === b.dataset.ok ? null : b.dataset.ok; drawOnlineAdmin(); $('os-0')?.focus(); return; }
+  if (e.target.id !== 'osSave') return;
+  const vals = Array.from({length:+cfg.rounds}, (_,r) => { const t = $('os-' + r).value; return t.replace(/\D/g, '') ? undot(t) : null; }), key = oEdit;
+  if (ONLINE && VIEW === 'real') { $('osMsg').textContent = 'Menyimpan…';
+    try { await api({a:'oscore', pw:auth.pw, key, vals}); await pull(); } catch (x) { $('osMsg').textContent = 'Gagal menyimpan ke server. Coba lagi.'; return; } }
+  else { (ST.oscores[VIEW] = ST.oscores[VIEW] || {})[key] = vals; try { localStorage.setItem(STORE, JSON.stringify(ST)); } catch (x) {} }
+  oEdit = null; all(); drawOnlineAdmin();
+};
+$('aFeeBox').oninput = e => { const t = e.target; if (t.classList.contains('money')) t.value = t.value.replace(/\D/g, '') ? dots(undot(t.value)) : ''; };
+$('oList').oninput = e => { const t = e.target; if (t.classList.contains('money')) t.value = t.value.replace(/\D/g, '') ? dots(undot(t.value)) : ''; };
+// Perubahan formulir admin yang belum disimpan dipulihkan setelah refresh
+let formTimer = 0;
+const autosaveForm = () => { clearTimeout(formTimer); formTimer = setTimeout(() => { try { localStorage.setItem('piu-form-' + VIEW, JSON.stringify({at: Date.now(), d: readAdmin()})); } catch (e) {} }, 400); };
+const restoreForm = d => { try { const x = JSON.parse(localStorage.getItem('piu-form-' + VIEW)); if (x && x.d && Date.now() - x.at < 7 * 864e5) { if (VIEW === 'real' && ST.published) editEv = true; setTimeout(() => { $('aEventMsg').textContent = 'Perubahan yang belum disimpan sudah dipulihkan. Tekan Simpan supaya tersimpan permanen.'; }); return {...d, ...x.d}; } } catch (e) {} return d; };
+$('aSettings').addEventListener('input', autosaveForm); $('aSettings').addEventListener('change', autosaveForm);
+// Saran biaya mengikuti format: Online lebih murah karena tanpa venue, sewa mesin, snack dan air minum
+const FEE_HINT = {
+  Offline: ['Rp250.000 per pendaftaran, early bird Rp200.000, dan potongan Rp50.000 untuk yang ikut Speed sekaligus Freestyle.',
+    'biaya ini menutup snack dan air minum peserta selama 2 hari serta sebagian sewa mesin dan perlengkapan. Harga dibuat sama untuk semua kategori (per pemain di Speed, per tim di Freestyle dan Co-op) supaya mudah dipahami. Early bird mendorong orang mendaftar lebih awal sehingga panitia bisa memperkirakan jumlah peserta, dan potongan gabungan mendorong pemain Speed ikut Freestyle.'],
+  Online: ['Rp100.000 per pendaftaran, early bird Rp75.000, dan potongan Rp25.000 untuk yang ikut Speed sekaligus Freestyle.',
+    'lomba online tidak butuh venue, sewa mesin, snack atau air minum; peserta main di mesin terdekat dan mengirim skor. Biaya cukup untuk hadiah, juri, admin input skor dan siaran. Lebih murah dari offline supaya pemain dari kota dan negara lain mau ikut, karena mereka tetap membayar kredit main sendiri.']};
+// Kolom jadwal di venue (jam buka sampai menit penampilan) tidak dipakai di lomba Online
+const OFFLINE_ONLY = GL.slice(GL.findIndex(g => g[0] === 'mallOpen')).map(g => g[0]);
+function formatUI(){
+  const on = $('g-format')?.value === 'Online', hasFS = [...document.querySelectorAll('#aCats [id$="-type"]')].some(x => x.value === 'score');
+  $('g-rounds').closest('label').hidden = !on;
+  OFFLINE_ONLY.forEach(k => { const x = $('g-' + k); if (!x) return; x.disabled = on; x.closest('label').classList.toggle('off', on); x.closest('label').title = on ? 'Tidak dipakai di lomba Online' : ''; });
+  const [sar, pen] = FEE_HINT[on ? 'Online' : 'Offline'];
+  $('feeSaran').innerHTML = `<b>Saran (${on ? 'Online' : 'Offline'}):</b> ` + esc(hasFS ? sar : sar.replace(/, dan potongan.*$/, '.').replace(/, early bird/, ' dan early bird'));
+  $('feePenj').innerHTML = '<b>Penjelasan:</b> ' + esc(hasFS ? pen : pen.replace(/,? ?dan potongan gabungan mendorong pemain Speed ikut Freestyle\./, '.'));
+  $('aComboL').hidden = !hasFS;
+}
+function readAdmin(){
+  const d = clone(draft);
+  GL.forEach(([k,,t]) => { const v = $('g-' + k).value; d[k] = t === 'number' ? Math.max(1, +v || 1) : v; });
+  d.days = Math.min(3, Math.max(1, +d.days)); d.rounds = Math.min(10, Math.max(1, +d.rounds || 1)); d.simDay = Math.min(d.days, Math.max(1, d.simDay)); d.qualPar = Math.min(8, d.qualPar); d.matchPar = Math.min(8, d.matchPar);
+  d.cats = d.cats.map((c,i) => ({prizes: draft.cats[i]?.prizes || [], name:$(`c${i}-name`).value || 'Kategori ' + (i+1), type:$(`c${i}-type`).value, count:$(`c${i}-count`) ? Math.min(300, Math.max(0, +$(`c${i}-count`).value || 0)) : (c.count || 0), max:$(`c${i}-max`) ? Math.min(3000, Math.max(0, +$(`c${i}-max`).value || 0)) : (+c.max || 0), size:+$(`c${i}-size`).value || 16, level:$(`c${i}-level`).value, list:$(`c${i}-list`).value, songs:$(`c${i}-songs`).value}));
+  d.catalog = $('aCatalog').value; d.sponsors = $('aSponsors').value;
+  d.fee = undot($('aFee').value); d.feeEarly = undot($('aFeeEarly').value); d.earlyUntil = $('aEarlyUntil').value.trim(); d.feeCombo = $('aComboL').hidden ? 0 : undot($('aFeeCombo').value);
+  return readPrizes(d);
+}
+function report(){
+  const w = [], ok = [], dE = tm(cfg.dayEnd);
+  cfg.cats.forEach(c => {
+    if (elim(c) && c.count < 2) w.push(`${c.name}: peserta kurang dari 2, bracket tidak bisa dibuat.`);
+    else if (elim(c)) ok.push(c.count > c.N ? `${c.name}: ${c.count} pemain kualifikasi, ${c.N} besar masuk bracket, ${c.early.length + c.late.length} pertandingan. Kualifikasi selesai hari ${c.qualDay} pukul ${hm(c.qualEnd)}.`
+      : `${c.name}: ${c.count} pemain, bracket ${c.N} dengan ${c.N - c.count} bye, ${c.early.length + c.late.length} pertandingan dimainkan.`);
+    else ok.push(`${c.name}: ${c.count} tim, 2 sesi.`);
+  });
+  const fs1 = B.find(b => / sesi 1 /.test(b.what)), fs2 = B.find(b => / sesi 2 /.test(b.what));
+  if (fs1 && fs2) ok.push(`Freestyle sesi 1 selesai hari ${fs1.day} pukul ${hm(fs1.t1)}, sesi 2 mulai hari ${fs2.day} pukul ${hm(fs2.t0)}.`);
+  if (c_endDay > +cfg.days) w.push(`Jadwal butuh ${c_endDay} hari, padahal event ${cfg.days} hari. Tambah hari, tambah mesin bersamaan, kurangi peserta, atau perpanjang jam lomba.`);
+  if (cap) (cap.maxSp < cap.spNow || cap.maxFs < cap.fsNow ? w : ok).unshift(`Kapasitas ${cfg.days} hari (${cfg.dayStart}–${cfg.dayEnd}): maksimal sekitar ${cap.maxSp} pemain Speed (sekarang ${cap.spNow}; kira-kira ${cap.per}) dengan Freestyle ${cap.fsNow} tim, atau maksimal ${cap.maxFs} tim Freestyle dengan pemain Speed seperti sekarang.`);
+  (c_end + CLOSE_MIN > dE ? w : ok).push(`Fase final selesai hari ${c_endDay} pukul ${hm(c_end)}, lalu penutupan 30 menit sampai ${hm(c_end + CLOSE_MIN)}.`);
+  const mo = tm(cfg.mallOpen || '10:00'), ro = tm(cfg.regStart || '11:00'), ev = tm(cfg.eventStart || '12:00');
+  if (ro < mo) w.unshift(`Registrasi (${cfg.regStart}) dimulai sebelum mall buka (${cfg.mallOpen}). Peserta perlu akses masuk khusus.`);
+  if (ev <= ro) w.unshift(`Acara (${cfg.eventStart}) harus dimulai setelah registrasi (${cfg.regStart}).`);
+  else ok.unshift(`Hari 1: mall buka ${cfg.mallOpen}, registrasi ${cfg.regStart}, opening ${cfg.eventStart}–${hm(ev + OPEN_MIN)}, lomba mulai ${hm(ev + OPEN_MIN)}. Kualifikasi Speed: ${cfg.qualPar} mesin × ${cfg.qualPerM || 1} pemain = ${cfg.qualPar * (cfg.qualPerM || 1)} pemain sekaligus.`);
+  $('aReport').innerHTML = w.map(x => `<div class="warn">${esc(x)}</div>`).join('') + ok.map(x => `<div class="ok">${esc(x)}</div>`).join('');
+}
+$('aCats').onclick = e => { const i = e.target.dataset.del; if (i == null) return; const d = readAdmin(); d.cats.splice(+i, 1); drawAdmin(d); };
+$('aCats').onchange = e => { if (e.target.id.endsWith('-type')) drawAdmin(readAdmin()); };
+$('aGlobal').onchange = e => { if (e.target.id === 'g-format') formatUI(); };
+$('aAdd').onclick = () => { const d = readAdmin(); d.cats.push({name:'Kategori baru', type:'se', count:16, size:16, level:''}); drawAdmin(d); };
+$('pAdd').onclick = () => {
+  const d = readAdmin(), c = d.cats[+$('pCat').value]; if (!c) return;
+  let name = $('pName').value.trim().replace(/,/g, ' ');
+  if (!name) { const used = new Set(parseList(c.list).map(p => p.name)), base = c.type === 'score' ? TEAMN : TAGS, pool = base.filter(x => !used.has(x));
+    name = pool.length ? pool[Math.random() * pool.length | 0] : base[Math.random() * base.length | 0] + ' ' + (used.size + 1); }
+  c.list = (c.list ? c.list.replace(/\s*$/, '') + '\n' : '') + name + ', ' + $('pCc').value;
+  const keep = $('pCat').value; drawAdmin(d); $('pCat').value = keep; $('pName').value = ''; $('pName').focus();
+};
+$('pRandBtn').onclick = () => { $('pRand').hidden = !$('pRand').hidden; if (!$('pRand').hidden) $('pRandN').focus(); };
+$('pRandGo').onclick = () => {
+  const n = Math.min(500, Math.max(1, +$('pRandN').value || 0)); if (!n) return;
+  const d = readAdmin(), target = $('pRandCat').value;
+  const idx = target === 'all' ? d.cats.map((_,i) => i) : [+target]; if (!idx.every(i => d.cats[i])) return;
+  // Bobot pembagian: jumlah peserta di preset default (35/30/20/15), kategori lain bobot rata-rata
+  const wt = i => (DEFAULT.cats.find(c => c.name === d.cats[i].name) || {}).count || 25, tw = idx.reduce((a,i) => a + wt(i), 0);
+  const per = Object.fromEntries(idx.map(i => [i, 0]));
+  for (let k = 0; k < n; k++) { let r = Math.random() * tw; const i = idx.find(i => (r -= wt(i)) < 0) ?? idx[idx.length - 1]; per[i]++; }
+  const used = new Set(d.cats.flatMap(c => parseList(c.list).map(p => p.name)));
+  const names = (team, cnt) => { const base = team ? TEAMN : TAGS, out = [];
+    for (let k = 0; out.length < cnt; k++) { const nm = k < base.length ? base[(k * 7 + used.size) % base.length] : (team ? 'Tim ' : base[k % base.length]) + (Math.floor(k / base.length) + 1);
+      if (used.has(nm)) continue; used.add(nm); out.push(nm + ', ' + CC[Math.random() * CC.length | 0]); } return out; };
+  idx.forEach(i => { if (!per[i]) return; const c = d.cats[i]; c.list = (c.list ? c.list.replace(/\s*$/, '') + '\n' : '') + names(c.type === 'score', per[i]).join('\n'); });
+  const keep = $('pCat').value, keepR = target; drawAdmin(d); $('pCat').value = keep; $('pRandCat').value = keepR; $('pRand').hidden = true;
+  $('pRandMsg').textContent = `${n} peserta acak ditambahkan: ` + idx.filter(i => per[i]).map(i => `${d.cats[i].name} ${per[i]}`).join(', ') + '. Tekan "Simpan dan terapkan".';
+};
+$('pCc').innerHTML = CODES.map(cc => [cc, cname(cc)]).sort((a,b) => a[1].localeCompare(b[1], 'id')).map(([cc,n]) => `<option value="${cc}"${cc === 'ID' ? ' selected' : ''}>${esc(n)}</option>`).join('');
+$('aPreset').onclick = () => { const d = readAdmin(); drawAdmin({...clone(DEFAULT), cats: DEFAULT.cats.map((c,i) => ({...c, count: REAL() ? 0 : c.count, list: d.cats[i]?.list || ''}))}); };
+$('aSave').onclick = async () => {
+  cfg = readAdmin(); ST[VIEW] = clone(cfg); if (VIEW === 'real') { ST.published = true; editEv = false; }
+  if (!ONLINE) localStorage.removeItem('piu-form-' + VIEW);
+  ST.judges = $('aJudges').value.split('\n').map(x => x.trim()).filter(Boolean);
+  const pw = $('aJudgePw').value; if (pw) { if (ONLINE) { newJudgePw = pw; ST.judgePw = 'server'; $('aJudgePw').value = ''; } else try { ST.judgePw = await sha(pw); $('aJudgePw').value = ''; } catch (e) {} }
+  saveST(); all(); drawAdmin(cfg);
+};
+$('aClear').onclick = () => { localStorage.removeItem('piu-form-' + VIEW); cfg = REAL() ? emptyReal() : clone(DEFAULT); ST[VIEW] = clone(cfg); saveST(); all(); drawAdmin(cfg); };
+// Login: admin (password tetap), juri Freestyle (password dari admin), peserta (tanpa password).
+// shortcut: password dicek di browser (hash SHA-256), bukan server.
+let auth = {}; try { auth = JSON.parse(KEEP.getItem('piu-auth')) || {}; } catch (e) {}
+auth = {admin: auth.admin === PW_HASH ? PW_HASH : null, juri: !!auth.juri && (auth.juri === ST.judgePw || !!auth.jpw), pw: auth.pw || '', jpw: auth.jpw || ''};
+try { adminChosen = !!auth.admin && !!KEEP.getItem('piu-view'); } catch (e) {} // setelah refresh, admin langsung kembali ke mode yang dipilih
+const saveAuth = () => { try { KEEP.setItem('piu-auth', JSON.stringify(auth)); } catch (e) {} };
+const sha = async t => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))].map(b => b.toString(16).padStart(2,'0')).join('');
+const roleUI = () => { const r = $('role').value; $('pwWrap').hidden = r === 'peserta'; $('pwErr').textContent = ''; };
+const openLogin = r => { $('role').value = r || 'admin'; $('pw').value = ''; roleUI(); $('login').showModal?.(); setTimeout(() => (r === 'peserta' ? $('role') : $('pw')).focus(), 0); };
+$('role').onchange = roleUI;
+const route = () => {
+  const h = location.hash;
+  if (h === '#masuk') { if (auth.admin || auth.juri) logout(); else openLogin('admin'); return; }
+  const inAdmin = h === '#admin' && !!auth.admin;
+  $('admin').hidden = !inAdmin;
+  $('aChoose').hidden = !(inAdmin && !adminChosen); $('aBody').hidden = !(inAdmin && adminChosen);
+  badge();
+  $('juri').hidden = !(h === '#juri' && auth.juri);
+  $('daftar').hidden = h !== '#daftar';
+  if (h === '#admin' && !auth.admin) openLogin('admin');
+  if (h === '#juri' && !auth.juri) openLogin('juri');
+  if (!$('juri').hidden) renderJuri();
+  if (!$('admin').hidden) { drawRegs(); drawScores(); }
+  if (!$('daftar').hidden) drawDaftar();
+  ['admin','juri','daftar'].map($).find(x => !x.hidden)?.scrollIntoView?.();
+};
+addEventListener('hashchange', route);
+$('loginForm').onsubmit = async e => {
+  e.preventDefault();
+  const r = $('role').value;
+  if (r === 'peserta') { $('login').close(); location.hash = '#daftar'; route(); return; }
+  if (ONLINE) {
+    try { await api({a:'login', role:r, pw:$('pw').value}); }
+    catch (err) { $('pwErr').textContent = err.code === 'nojudgepw' ? T('Admin belum mengatur password juri.', 'The admin has not set a judge password yet.') : err.code === 'pw' ? T('Password salah.', 'Wrong password.') : T('Server tidak bisa dihubungi. Coba lagi.', 'Cannot reach the server. Try again.'); $('pw').select(); return; }
+    if (r === 'admin') { auth.admin = PW_HASH; auth.pw = $('pw').value; } else { auth.juri = true; auth.jpw = $('pw').value; }
+    saveAuth(); $('login').close(); if (r === 'admin') { try { await pull(); } catch (e) {} all(); } location.hash = '#' + r; route(); return;
+  }
+  if (r === 'juri' && !ST.judgePw) { $('pwErr').textContent = T('Admin belum mengatur password juri.', 'The admin has not set a judge password yet.'); return; }
+  let h; try { h = await sha($('pw').value); } catch (err) { $('pwErr').textContent = T('Browser ini tidak mendukung login. Coba browser lain.', 'This browser does not support login. Try another browser.'); return; }
+  if (h !== (r === 'admin' ? PW_HASH : ST.judgePw)) { $('pwErr').textContent = T('Password salah.', 'Wrong password.'); $('pw').select(); return; }
+  if (r === 'admin') auth.admin = PW_HASH; else auth.juri = h;
+  saveAuth(); $('login').close(); location.hash = '#' + r; route();
+};
+$('pwCancel').onclick = () => { $('login').close(); if (['#admin','#juri','#masuk'].includes(location.hash)) location.hash = '#live'; };
+// Keluar dari admin dan juri sekaligus, kembali jadi pengunjung umum
+const logout = () => { auth = {admin:null, juri:false, pw:'', jpw:''}; saveAuth(); adminChosen = false; try { KEEP.removeItem('piu-view'); } catch (e) {} VIEW = 'real'; cfg = viewCfg(); all(); location.hash = '#live'; if (ONLINE) pull().then(all, () => {}); };
+$('aLogout').onclick = () => { auth.admin = null; auth.pw = ''; saveAuth(); if (ONLINE) pull().then(all, () => {}); adminChosen = false; try { KEEP.removeItem('piu-view'); } catch (e) {} VIEW = 'real'; cfg = viewCfg(); all(); location.hash = '#live'; };
+// Penanda tetap di layar selama admin login: simulasi atau real (yang dilihat publik)
+function badge(){
+  const who = auth.admin ? 'Admin' : auth.juri ? T('Juri', 'Judge') : '';
+  $('navLogin').textContent = who ? T('Logout', 'Log out') + ' (' + who + ')' : 'Login';
+  $('draftBar').hidden = !DRAFT();
+  $('draftBar').textContent = T('Event belum dipublikasikan. Jadwal, peserta, bracket dan hadiah akan tampil setelah panitia mempublikasikan event.', 'The event has not been published yet. Schedule, players, bracket and prizes will appear once the organizers publish it.');
+  const realA = VIEW === 'real';
+  // Real tanpa event: langsung form pengaturan (seperti simulasi). Real dengan event: pendaftar, Edit event, Hapus event.
+  $('aEvent').hidden = !realA; $('aBody').classList.toggle('locked', realA && ST.published && !editEv);
+  $('aEdit').hidden = !(realA && ST.published);
+  $('aBody').classList.toggle('isreal', realA);
+  $('aRegBtn').textContent = 'Status pendaftaran: ' + (ST.regOpen ? 'Buka' : 'Tutup') + ' ▾';
+  $('aRegOpts').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', (b.dataset.reg === 'open') === ST.regOpen));
+  $('aEventMsg').textContent = ST.published ? (editEv ? 'Mengedit event yang sudah dipublikasikan. Tekan "Simpan perubahan event" supaya publik melihat perubahannya.' : 'Event sudah dipublikasikan. Publik melihat data pendaftar asli.')
+    : 'Belum ada event. Atur event di bawah, lalu tekan "Publikasikan event". Sampai saat itu website publik masih kosong (pendaftaran tetap bisa dibuka).';
+  $('aDelEv').hidden = !(realA && ST.published); if ($('aDelEv').hidden) { $('aDelEv').dataset.sure = ''; $('aDelEv').textContent = 'Hapus event'; }
+  $('aEdit').textContent = editEv ? 'Tutup pengaturan' : 'Edit event';
+  $('aSave').textContent = realA ? (ST.published ? 'Simpan perubahan event' : 'Publikasikan event') : T('Simpan dan terapkan', 'Save and apply');
+  $('aConn').textContent = ONLINE ? '● Tersambung ke server: data tersimpan untuk semua perangkat.' : '● Tidak tersambung ke server (api.php). Data hanya tersimpan di browser ini dan bisa hilang.'; $('aConn').style.color = ONLINE ? '#7fd18b' : '#ffb4a8';
+  const b = $('modeBadge'); b.hidden = !auth.admin;
+  b.textContent = VIEW === 'sim' ? T('MODE SIMULASI · tidak tampil ke publik', 'SIMULATION MODE · not shown to the public') : T('MODE REAL · ini yang dilihat publik', 'LIVE MODE · this is what the public sees');
+  b.className = VIEW === 'sim' ? 'sim' : 'real';
+}
+$('jLogout').onclick = () => { auth.juri = false; auth.jpw = ''; saveAuth(); location.hash = '#live'; };
+
+// ---------- Halaman juri Freestyle ----------
+let jc = -1, js = 1, jt = null;
+function renderJuri(){
+  const cats = cfg.cats.map((c,i) => [i, c]).filter(([,c]) => !elim(c));
+  const keep = $('jName').value;
+  $('jName').innerHTML = ST.judges.length ? ST.judges.map(j => `<option${j === keep ? ' selected' : ''}>${esc(j)}</option>`).join('') : `<option value="">${T('Admin belum memasukkan nama juri', 'No judge names set by the admin')}</option>`;
+  if (!cats.length) { $('jList').innerHTML = `<p class="mut">${T('Tidak ada kategori Freestyle.', 'No Freestyle category.')}</p>`; $('jSheet').innerHTML = ''; return; }
+  if (!cats.some(([i]) => i === jc)) jc = cats[0][0];
+  tabs('jCat', jc, cats.map(([i,c]) => [i, c.name]), k => { jc = k; jt = null; renderJuri(); }); $('jCat').hidden = cats.length < 2;
+  tabs('jSes', js, [[1,T('Sesi 1', 'Session 1')],[2,T('Sesi 2', 'Session 2')]], k => { js = k; jt = null; renderJuri(); });
+  const c = cfg.cats[jc], j = $('jName').value, sc = ((ST.scores[VIEW] || {})[js] || {});
+  const order = js === 1 ? c.players : order2(c);
+  $('jList').innerHTML = order.length ? order.map((p,i) => { const mine = sc[p.name]?.[j], s = S.find(x => x.cat === c && x.kind === (js === 1 ? 'q' : 'p2') && x.names()[0] === p.name);
+    return `<button class="jt${jt === p.name ? ' sel' : ''}" data-team="${esc(p.name)}" aria-pressed="${jt === p.name}"><b>${i+1}. ${esc(p.name)}</b> ${flag(p.cc)}<span>${s ? `H${s.day} ${hm(s.t)}` : ''}${mine ? ` · ${T('nilai', 'score')} ${mine.t}` : T(' · belum dinilai', ' · not scored yet')}</span></button>`; }).join('')
+    : `<p class="mut">${T('Belum ada peserta Freestyle.', 'No Freestyle entries yet.')}</p>`;
+  drawSheet();
+}
+function drawSheet(){
+  if (!jt) { $('jSheet').innerHTML = `<p class="mut">${T('Pilih peserta untuk membuka lembar nilai.', 'Pick an entry to open its score sheet.')}</p>`; return; }
+  const j = $('jName').value, old = ((ST.scores[VIEW] || {})[js] || {})[jt]?.[j] || {};
+  $('jSheet').innerHTML = `<h3>${T('Lembar nilai', 'Score sheet')}: ${esc(jt)} · ${T('Sesi', 'Session')} ${js}</h3>
+    ${SHEET.map(([k,l,vals]) => `<fieldset><legend>${l === 'Apparel dan makeup' ? T(l, 'Apparel and makeup') : l} <span class="mut">(${T('maks.', 'max')} ${Math.max(...vals)})</span></legend><div class="chips">${vals.map(v => `<label><input type="radio" name="s-${k}" value="${v}"${old[k] === v ? ' checked' : ''}><span>${v}</span></label>`).join('')}</div></fieldset>`).join('')}
+    <fieldset><legend>Judge evaluation <span class="mut">(0–10)</span></legend><input id="sE" type="number" min="0" max="10" step="0.5" inputmode="decimal" value="${old.e ?? ''}">
+    <p class="note">${T('Nilai pribadi juri: selera gaya dance atau musik juri sendiri, tingkat kesulitan step, apakah stepnya UCS atau step bawaan, dan lagu yang dipilih peserta.', 'The judge\'s own view: personal taste in dance style or music, step difficulty, whether the steps are UCS or the built-in charts, and the song chosen.')}</p></fieldset>
+    <div class="sumbar"><b id="sTot"></b><button id="sSave" class="pri">${T('Simpan nilai', 'Save score')}</button></div><p id="sMsg" role="status" class="note"></p>`;
+  sumSheet();
+}
+const readSheet = () => { const v = {}; SHEET.forEach(([k]) => { const x = document.querySelector(`input[name="s-${k}"]:checked`); v[k] = x ? +x.value : null; }); const e = $('sE').value; v.e = e === '' ? null : +e; return v; };
+const sumSheet = () => { const v = readSheet(); $('sTot').textContent = `Total ${['d','p','a','m','e'].reduce((a,k) => a + (v[k] || 0), 0)} / 100`; };
+$('jSheet').oninput = sumSheet; $('jSheet').onchange = sumSheet;
+$('jSheet').onclick = e => {
+  if (e.target.id !== 'sSave') return;
+  const j = $('jName').value, v = readSheet();
+  if (!j) { $('sMsg').textContent = T('Admin belum memasukkan nama juri.', 'No judge names set by the admin.'); return; }
+  if (SHEET.some(([k]) => v[k] == null)) { $('sMsg').textContent = T('Pilih nilai di setiap kategori dulu.', 'Pick a score in every category first.'); return; }
+  if (v.e == null || isNaN(v.e) || v.e < 0 || v.e > 10) { $('sMsg').textContent = T('Judge evaluation harus antara 0 dan 10.', 'Judge evaluation must be between 0 and 10.'); $('sE').focus(); return; }
+  v.t = v.d + v.p + v.a + v.m + v.e;
+  if (ONLINE && VIEW === 'real') { const team = jt; $('sMsg').textContent = T('Menyimpan…', 'Saving…');
+    api({a:'score', pw:auth.jpw || auth.pw, ses:js, team, judge:j, v}).then(() => pull()).then(() => { all(); jt = team; renderJuri(); $('sMsg').textContent = T(`Nilai ${team} tersimpan: ${v.t}.`, `Score for ${team} saved: ${v.t}.`); },
+      e => { $('sMsg').textContent = e.code === 'pw' ? T('Password juri sudah diganti admin. Logout lalu login lagi.', 'The judge password was changed. Log out and log in again.') : T('Gagal menyimpan ke server. Nilai belum masuk, coba lagi.', 'Could not save to the server. The score was not saved, try again.'); });
+    return; }
+  const sc = ST.scores[VIEW] = ST.scores[VIEW] || {}; ((sc[js] = sc[js] || {})[jt] = sc[js][jt] || {})[j] = v;
+  saveST(); const team = jt; all(); jt = team; renderJuri(); $('sMsg').textContent = T(`Nilai ${team} tersimpan: ${v.t}.`, `Score for ${team} saved: ${v.t}.`);
+};
+$('jList').onclick = e => { const b = e.target.closest('[data-team]'); if (!b) return; jt = b.dataset.team; renderJuri(); $('jSheet').scrollIntoView?.(); };
+$('jName').onchange = () => renderJuri();
+
+// ---------- Halaman pendaftaran peserta ----------
+// Jenis formulir per kategori (dari nama/tipe): Co-op 2–5 orang, Old School solo + seri & lagu, Freestyle solo/duo, Speed perorangan
+const isFull = c => +c?.max > 0 && ST.regs.filter(r => r.cat === c.name).length >= +c.max;
+const regKind = c => { const n = String(c?.name || '').toLowerCase(); return /co-?op/.test(n) ? 'coop' : /old ?school/.test(n) && c?.type === 'score' ? 'old' : c?.type === 'score' ? 'fs' : 'solo'; };
+const SERIES = ['1st Dance Floor','2nd Ultimate Remix','3rd O.B.G','The O.B.G Season Evolution','The Collection','The Perfect Collection','Extra','The Premiere','The Rebirth','The Premiere 2','The Premiere 3','Exceed','Exceed 2','Zero','NX','NX2','NX Absolute','Fiesta','Fiesta EX','Fiesta 2'];
+// Katalog lagu: satu baris per lagu, "Judul | S19 D22". Dipakai sebagai saran judul lagu di formulir.
+const parseCatalog = t => String(t || '').split('\n').map(l => l.split('|')).filter(x => x[0].trim()).map(([t, lv]) => ({t: t.trim(), lv: String(lv || '').toUpperCase().match(/[SD]\d{1,2}|CO-?OP|UCS/g) || []}));
+const fillSongList = () => { const cat = parseCatalog(ST.real.catalog || cfg.catalog); $('songList').innerHTML = cat.map(x => `<option value="${esc(x.t)}">${esc(x.lv.join(' '))}</option>`).join(''); };
+const MF = ['full','nick','gender','dob','email','wa'];
+const memberCount = () => { const k = regKind(ST.real.cats.find(c => c.name === $('rCat').value)); return k === 'coop' ? +$('rCoopN').value : k === 'fs' ? +$('rFsMode').value : 1; };
+function drawMembers(){
+  const n = memberCount(), keep = {}; document.querySelectorAll('#rMembers [id^="rm-"]').forEach(x => keep[x.id] = x.value);
+  const f = (i, k, label, en, inner) => `<label><span>${T(label, en)}</span>${inner(`rm-${k}${i}`)}</label>`;
+  $('rMembers').innerHTML = Array.from({length:n}, (_, x) => { const i = x + 1;
+    return `<fieldset><legend>${n > 1 ? T('Pemain ', 'Player ') + i : T('Data pemain', 'Player details')}</legend><div class="rform" style="max-width:none">
+    ${f(i,'full','Nama asli','Real name', id => `<input id="${id}" autocomplete="${i === 1 ? 'name' : 'off'}" maxlength="80">`)}
+    ${f(i,'nick','PIU Nickname (di mesin)','PIU nickname (in-game)', id => `<input id="${id}" maxlength="20" autocapitalize="characters" autocomplete="off">`)}
+    ${f(i,'gender','Jenis kelamin','Gender', id => `<select id="${id}"><option value="">${T('Pilih','Choose')}</option><option value="L">${T('Laki-laki','Male')}</option><option value="P">${T('Perempuan','Female')}</option></select>`)}
+    ${f(i,'dob','Tanggal lahir','Date of birth', id => `<input id="${id}" type="date" min="1930-01-01" max="${new Date().toISOString().slice(0,10)}">`)}
+    <label><span>${T('Usia (terisi otomatis)','Age (filled in automatically)')}</span><input id="rAge${i}" readonly tabindex="-1" placeholder="–"></label>
+    ${f(i,'email','Email','Email', id => `<input id="${id}" type="email" inputmode="email" autocomplete="${i === 1 ? 'email' : 'off'}">`)}
+    ${f(i,'wa','Nomor WhatsApp','WhatsApp number', id => `<input id="${id}" type="tel" inputmode="tel" placeholder="+62 812 3456 7890" autocomplete="${i === 1 ? 'tel' : 'off'}">`)}
+    </div></fieldset>`; }).join('');
+  Object.entries(keep).forEach(([id, v]) => { if ($(id)) $(id).value = v; });
+  for (let i = 1; i <= n; i++) showAge(i);
+}
+const showAge = i => { const a = ageOf($('rm-dob' + i)?.value || ''); if ($('rAge' + i)) $('rAge' + i).value = a == null || a < 0 ? '' : a + T(' tahun', ' years'); };
+$('rMembers').oninput = $('rMembers').onchange = e => { const m = /^rm-dob(\d)$/.exec(e.target.id); if (m) showAge(+m[1]); };
+$('rFsMode').onchange = $('rCoopN').onchange = () => drawDaftar();
+function drawDaftar(){
+  fillSongList();
+  $('regForm').hidden = !ST.regOpen; $('rClosed').hidden = ST.regOpen;
+  const keep = $('rCat').value;
+  $('rCat').innerHTML = ST.real.cats.map(c => `<option${c.name === keep ? ' selected' : ''}>${esc(c.name)}</option>`).join('');
+  if (!$('rCc').options.length) $('rCc').innerHTML = $('pCc').innerHTML;
+  const k = regKind(ST.real.cats.find(c => c.name === $('rCat').value));
+  if (!$('rSeries').options.length) $('rSeries').innerHTML = `<option value="">${T('Pilih seri', 'Choose a series')}</option>` + SERIES.map(x => `<option>${x}</option>`).join('');
+  $('rFsModeL').hidden = k !== 'fs'; $('rCoopL').hidden = k !== 'coop'; $('rOld').hidden = k !== 'old'; $('rSongs').hidden = k !== 'fs';
+  $('rTagL').firstChild.textContent = k === 'coop' || (k === 'fs' && $('rFsMode').value === '2') ? T('Nama tim ', 'Team name ') : T('Nama atau tag pemain ', 'Player name or tag ');
+  drawMembers();
+}
+$('rCat').onchange = drawDaftar;
+// Usia dihitung dari tanggal lahir (per hari ini)
+const ageOf = dob => { const b = new Date(dob + 'T00:00:00'), n = new Date(); if (isNaN(b)) return null; let a = n.getFullYear() - b.getFullYear(); if (n.getMonth() < b.getMonth() || (n.getMonth() === b.getMonth() && n.getDate() < b.getDate())) a--; return a; };
+$('regForm').onsubmit = e => {
+  e.preventDefault();
+  const v = id => ($(id)?.value || '').trim(), err = m => { $('rMsg').textContent = m; $('rMsg').className = 'rerr'; };
+  if (!ST.regOpen) return err(T('Pendaftaran sedang ditutup.', 'Registration is closed.'));
+  if (isFull(ST.real.cats.find(c => c.name === v('rCat')))) return err(T('Kuota kategori ini sudah penuh.', 'This category is full.'));
+  const cat = ST.real.cats.find(c => c.name === v('rCat')), k = regKind(cat), n = memberCount();
+  if (!v('rTag')) return err(T('Isi nama atau tag.', 'Fill in the name or tag.'));
+  const members = [];
+  for (let i = 1; i <= n; i++) {
+    const m = Object.fromEntries(MF.map(f => [f, v(`rm-${f}${i}`)])), who = n > 1 ? T(`Pemain ${i}: `, `Player ${i}: `) : '';
+    if (!m.full) return err(who + T('isi nama asli.', 'fill in the real name.'));
+    if (!m.nick) return err(who + T('isi PIU Nickname (nama yang tampil di mesin).', 'fill in the PIU nickname (the name shown on the machine).'));
+    if (!m.gender) return err(who + T('pilih jenis kelamin.', 'choose the gender.'));
+    m.age = ageOf(m.dob); if (m.age == null || m.age < 4 || m.age > 100) return err(who + T('tanggal lahir belum benar.', 'the date of birth is not valid.'));
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m.email)) return err(who + T('alamat email belum benar.', 'the email address is not valid.'));
+    if (m.wa.replace(/\D/g, '').length < 8) return err(who + T('nomor WhatsApp belum benar. Sertakan kode negara, misalnya +62.', 'the WhatsApp number is not valid. Include the country code, for example +62.'));
+    members.push(m);
+  }
+  if (k === 'old' && (!v('rSeries') || !v('rOldSong'))) return err(T('Pilih seri PIU dan isi judul lagu Old School.', 'Choose the PIU series and fill in the Old School song title.'));
+  if (ST.regs.some(r => r.cat === v('rCat') && r.tag.toLowerCase() === v('rTag').toLowerCase())) return err(T('Nama atau tag ini sudah terdaftar di kategori yang sama.', 'This name or tag is already registered in this category.'));
+  const songs = k === 'fs' ? [1,2].map(x => ({src: $('rSrc' + x).value, title: v('rSong' + x)})) : k === 'old' ? [1,2].map(() => ({src: v('rSeries'), title: v('rOldSong')})) : null;
+  // Pemain 1 juga disimpan di tingkat atas supaya data lama dan tabel admin tetap cocok
+  const reg = {cat: v('rCat'), tag: v('rTag').replace(/,/g, ' '), cc: $('rCc').value, size: n, members, songs, ...members[0]};
+  const done = () => { all(); drawRegs(); $('rMsg').className = 'rok'; $('rMsg').textContent = T(`Terima kasih, ${reg.tag} terdaftar di ${reg.cat}. Panitia akan menghubungi lewat email atau WhatsApp untuk pembayaran.`, `Thank you, ${reg.tag} is registered for ${reg.cat}. The organizers will contact you by email or WhatsApp about payment.`); $('regForm').reset(); drawDaftar(); };
+  if (ONLINE) { const btn = e.submitter; if (btn) btn.disabled = true; $('rMsg').className = ''; $('rMsg').textContent = T('Mengirim…', 'Sending…');
+    api({a:'reg', reg}).then(() => pull()).then(done, x => err(x.code === 'dup' ? T('Nama atau tag ini sudah terdaftar di kategori yang sama.', 'This name or tag is already registered in this category.') : x.code === 'closed' ? T('Pendaftaran sedang ditutup.', 'Registration is closed.') : x.code === 'quota' ? T('Kuota kategori ini sudah penuh.', 'This category is full.') : x.code === 'cat' ? T('Kategori ini belum dibuka oleh panitia.', 'This category is not open yet.') : T('Pendaftaran gagal terkirim. Cek data lalu coba lagi.', 'Registration could not be sent. Check the details and try again.'))).finally(() => { if (btn) btn.disabled = false; });
+    return; }
+  ST.regs.push({id: Date.now().toString(36) + Math.random().toString(36).slice(2,6), ...reg, at: new Date().toISOString()});
+  saveST(); done();
+};
+
+let cap = null;
+function capacity(){
+  const real = cfg, wasDemo = demo; demo = false;
+  const R = REAL() && !DRAFT(), now0 = c => R ? regsFor(c).length : parseList(c.list).length || +c.count || 0;
+  const counts = real.cats.map(now0); inCap = true;
+  const fits = x => { cfg = x; build(); return c_endDay < +x.days || (c_endDay === +x.days && c_end + CLOSE_MIN <= tm(x.dayEnd)); };
+  const base = clone(real); base.cats.forEach((c,i) => { c.count = counts[i]; c.list = ''; });
+  const sp = base.cats.filter(elim), fc2 = base.cats.filter(c => !elim(c)), tot = sp.reduce((a,c) => a + c.count, 0);
+  const scaled = T => { const x = clone(base); x.cats.forEach(c => { if (elim(c)) c.count = tot ? Math.round(c.count * T / tot) : Math.round(T / sp.length); }); return x; };
+  const fsScaled = T => { const x = clone(base); x.cats.forEach(c => { if (!elim(c)) c.count = Math.round(T / fc2.length); }); return x; };
+  const search = mk => { let lo = 0, hi = 1; while (hi < 2048 && fits(mk(hi))) { lo = hi; hi *= 2; } while (hi - lo > 1) { const m = (lo + hi) >> 1; if (fits(mk(m))) lo = m; else hi = m; } return lo; };
+  const maxSp = sp.length ? search(scaled) : 0, maxFs = fc2.length ? search(fsScaled) : 0;
+  const per = sp.length ? scaled(maxSp).cats.filter(elim).map(c => `${c.name} ${c.count}`).join(', ') : '-';
+  cfg = real; demo = wasDemo; inCap = false;
+  return {maxSp, maxFs, per, spNow: tot, fsNow: fc2.reduce((a,c) => a + c.count, 0)};
+}
+function refresh(){ build(); renderBoard(); renderMap(); renderPeserta(); renderLive(); renderHits(); renderSched(); renderQueue(); renderBracket(); renderScore(); renderInfo(); }
+function all(){ setTimeout(() => { if (!$('admin').hidden) drawOnlineAdmin(); }); applyLang(); renderPrizes(); badge(); simUI(); cap = capacity(); refresh(); report(); }
+// ---------- Jam simulasi: set clock, lalu play cepat untuk melihat live update dan bracket bergerak ----------
+let simNow = {day:1, t:tm('12:30')}, simTimer = null;
+function simUI(){
+  $('simCtl').hidden = REAL();
+  if (REAL()) { simPause(); demo = false; }
+  $('simDay').innerHTML = Array.from({length:Math.max(+cfg.days || 1, c_endDay || 1)}, (_,i) => `<option${i+1 === simNow.day ? ' selected' : ''}>${i+1}</option>`).join('');
+  $('simPlay').textContent = simTimer ? T('⏸ Jeda', '⏸ Pause') : T('▶ Play', '▶ Play');
+  $('simReal').hidden = !demo;
+}
+function simPause(){ clearInterval(simTimer); simTimer = null; }
+function simTick(){
+  simNow.t += (+$('simSpeed').value) / 4;
+  const end = tm(cfg.dayEnd) + 45, days = Math.max(+cfg.days || 1, c_endDay);
+  if (simNow.t > end) { if (simNow.day < days) { simNow = {day: simNow.day + 1, t: tm(cfg.dayStart) - 60}; } else { simPause(); } }
+  $('simTime').value = hm(simNow.t); $('simDay').value = simNow.day;
+  refresh(); simUI();
+}
+$('simSet').onclick = () => { simNow = {day:+$('simDay').value || 1, t:tm($('simTime').value || '12:30')}; demo = true; refresh(); simUI(); };
+$('simPlay').onclick = () => { if (simTimer) simPause(); else { if (!demo) { simNow = {day:+$('simDay').value || 1, t:tm($('simTime').value || '12:30')}; demo = true; } simTimer = setInterval(simTick, 250); } simUI(); };
+$('simReal').onclick = () => { simPause(); demo = false; refresh(); simUI(); };
+$('q').oninput = renderHits;
+// Teks statis: elemen dengan data-en ditukar ke bahasa Inggris; aslinya (Indonesia) disimpan di data-idh.
+function applyLang(){
+  document.documentElement.lang = LANG;
+  document.querySelectorAll('[data-en]').forEach(el => { if (el.dataset.idh == null) el.dataset.idh = el.innerHTML; el.innerHTML = LANG === 'en' ? el.dataset.en : el.dataset.idh; });
+  document.querySelectorAll('[data-en-ph]').forEach(el => { if (el.dataset.idph == null) el.dataset.idph = el.placeholder; el.placeholder = LANG === 'en' ? el.dataset.enPh : el.dataset.idph; });
+  document.querySelectorAll('[data-en-aria]').forEach(el => { if (el.dataset.idaria == null) el.dataset.idaria = el.getAttribute('aria-label'); el.setAttribute('aria-label', LANG === 'en' ? el.dataset.enAria : el.dataset.idaria); });
+  document.querySelectorAll('#lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === LANG));
+}
+$('lang').onclick = e => { const l = e.target.closest('button')?.dataset.lang; if (!l || l === LANG) return; LANG = l; try { localStorage.setItem('piu-lang', l); } catch (err) {} all(); if (!$('juri').hidden) renderJuri(); if (!$('daftar').hidden) drawDaftar(); };
+// Menu ponsel: satu tombol membuka daftar menu
+$('navBtn').onclick = () => { const o = document.querySelector('nav').classList.toggle('open'); $('navBtn').setAttribute('aria-expanded', o); };
+document.querySelectorAll('nav .nl a').forEach(a => a.addEventListener('click', () => { document.querySelector('nav').classList.remove('open'); $('navBtn').setAttribute('aria-expanded', false); }));
+
+const start = data => { all(); drawAdmin(data && data.draft ? data.draft : formCfg()); route(); };
+window.claude?.hot?.snapshot?.(() => ({draft: $('aGlobal').children.length ? readAdmin() : null}));
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+setInterval(() => { if (!simTimer) { renderLive(); renderPeserta(); renderSched(); } }, 60000);
+// Data bersama: ambil saat dibuka, lalu tiap 20 detik. Tanpa api.php (misalnya pratinjau di Claude) website tetap jalan dengan data browser.
+const sync = () => pull().then(() => { all(); if (!$('admin').hidden) { drawRegs(); drawScores(); } if (!$('daftar').hidden) drawDaftar(); }, () => { ONLINE = false; badge(); });
+pull(true).then(() => { all(); if (auth.admin && !$('aGlobal').contains(document.activeElement)) drawAdmin(restoreForm(formCfg())); route(); }, () => {});
+// Sinkron tiap 20 detik, dan langsung saat tab dibuka lagi setelah ditinggal (tetap mencoba walau sempat gagal)
+setInterval(() => { if (!simTimer && !document.hidden) sync(); }, 20000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !simTimer) sync(); });
+}
+
+</script>
+</body>
+</html>
